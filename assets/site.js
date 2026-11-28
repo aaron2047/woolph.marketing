@@ -22,6 +22,27 @@
       el.setAttribute('data-state', 'hidden');
       io.observe(el);
     });
+
+    // Fail-safe: IntersectionObserver callbacks can be delayed or skipped when
+    // the page is scrolled quickly. Anything at or above the bottom of the
+    // viewport is revealed here too, so content can never stay invisible.
+    var ticking = false;
+    function revealPassed() {
+      ticking = false;
+      var limit = window.innerHeight * 0.92;
+      reveals.forEach(function (el) {
+        if (el.getAttribute('data-state') === 'hidden' && el.getBoundingClientRect().top < limit) {
+          el.setAttribute('data-state', 'shown');
+          io.unobserve(el);
+        }
+      });
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(revealPassed); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', onScroll);
   }
 
   /* ── Enquiry form → Formspree ────────────────────────────────────────────
