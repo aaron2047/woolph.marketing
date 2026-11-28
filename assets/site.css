@@ -89,8 +89,10 @@ ul { list-style: none; }
 .wm-workList { gap: 17px; display: grid; }
 .wm-projectRow { border: 1px solid var(--line); background: var(--card); grid-template-columns: minmax(0, 1.12fr) minmax(270px, 0.88fr); align-items: stretch; display: grid; }
 .wm-projectCard { min-width: 0; color: var(--ink); flex-direction: column; padding: 16px; text-decoration: none; display: flex; }
-.wm-projectMedia { aspect-ratio: 1.44 / 1; background: rgb(232, 228, 220); width: 100%; overflow: hidden; }
-.wm-projectImage { object-fit: cover; width: 100%; height: 100%; transition: transform 0.42s; display: block; }
+.wm-projectMedia { aspect-ratio: 1.44 / 1; background: rgb(232, 228, 220); width: 100%; overflow: hidden; position: relative; }
+/* Shown only if a project image is missing (the <img> removes itself on error) */
+.wm-projectFallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); background: linear-gradient(135deg, #e8e4dc, #d8d2c6); font-size: clamp(22px, 3vw, 36px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
+.wm-projectImage { position: relative; object-fit: cover; width: 100%; height: 100%; transition: transform 0.42s; display: block; }
 .wm-projectCard:hover .wm-projectImage { transform: scale(1.025); }
 .wm-projectMeta { justify-content: space-between; align-items: center; gap: 18px; padding-top: 15px; display: flex; }
 .wm-projectNumber, .wm-projectContextLabel { color: var(--signal); letter-spacing: 0.045em; text-transform: uppercase; font-family: "Courier Prime", "Courier New", monospace; font-size: 11px; line-height: 1.5; }
