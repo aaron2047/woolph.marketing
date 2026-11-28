@@ -47,6 +47,13 @@
     window.addEventListener('load', onScroll);
     window.setTimeout(onScroll, 400);
     window.setTimeout(onScroll, 1500);
+
+    // Last line of defense: a slow check that stops itself once everything
+    // is visible. Covers views where scroll events or frames are throttled.
+    var poll = window.setInterval(function () {
+      revealPassed();
+      if (!document.querySelector('.mk-reveal[data-state="hidden"]')) window.clearInterval(poll);
+    }, 500);
   }
 
   /* ── Enquiry form → Formspree ────────────────────────────────────────────
