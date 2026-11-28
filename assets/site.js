@@ -37,12 +37,16 @@
         }
       });
     }
+    // A short timer (not requestAnimationFrame) so this still runs when a tab
+    // or embedded view is not painting frames.
     function onScroll() {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(revealPassed); }
+      if (!ticking) { ticking = true; window.setTimeout(revealPassed, 60); }
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     window.addEventListener('load', onScroll);
+    window.setTimeout(onScroll, 400);
+    window.setTimeout(onScroll, 1500);
   }
 
   /* ── Enquiry form → Formspree ────────────────────────────────────────────
