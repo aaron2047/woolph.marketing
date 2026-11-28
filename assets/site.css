@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Woolph Marketing — homepage styles
+   Ported from the polsia.io build. Class names are prefixed `wm-`; scroll
+   reveal helpers are prefixed `mk-`. The legacy /style.css is still used by
+   the /services/ and /work/ pages and is intentionally left alone.
+   ========================================================================== */
+
+/* ---- Minimal reset (the original relied on Tailwind's preflight) ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { background: #f6f4ee; color: #252725; font-family: "Arimo", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+ul { list-style: none; }
+
+/* Anchors so old deep links like /#contact and /#about still land sensibly */
+.wm-anchor { display: block; height: 0; scroll-margin-top: 0; }
+
+/* ---- Tokens ---- */
+:root {
+  color-scheme: light;
+  --background: #f6f4ee;
+  --foreground: #252725;
+  --card: #fffdf8;
+  --primary: #b3432d;
+  --border: #d8d5cc;
+  --muted-foreground: #656861;
+  --font-body: "Arimo", Arial, sans-serif;
+}
+
+/* ---- Scroll reveal (driven by assets/site.js) ---- */
+.mk-reveal { --mk-delay: 0s; --mk-duration: .6s; --mk-distance: 16px; --mk-ease: cubic-bezier(.16, 1, .3, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  .mk-reveal[data-state="shown"] { transition: opacity var(--mk-duration) var(--mk-ease) var(--mk-delay), transform var(--mk-duration) var(--mk-ease) var(--mk-delay); }
+  .mk-fadeUp[data-state="hidden"] { opacity: 0; transform: translate3d(0, var(--mk-distance), 0); }
+}
+
+/* ---- Layout ---- */
+.wm-site {
+  --paper: #f6f4ee; --ink: #252725; --muted: #656861; --line: #d8d5cc; --signal: #b3432d; --night: #282a27;
+  background: var(--paper); min-height: 100vh; color: var(--ink); font-family: Arimo, Arial, sans-serif;
+}
+.wm-frame { width: min(100% - 96px, 1328px); margin-inline: auto; }
+
+/* ---- Header ---- */
+.wm-header { border-bottom: 1px solid var(--line); justify-content: space-between; align-items: center; min-height: 98px; display: flex; }
+.wm-wordmark { color: inherit; align-items: baseline; gap: 10px; text-decoration: none; display: inline-flex; }
+.wm-wordmarkName { letter-spacing: -0.075em; font-size: 29px; font-weight: 700; }
+.wm-wordmarkRule { background: var(--signal); width: 1px; height: 17px; transform: rotate(18deg); }
+.wm-wordmarkLabel, .wm-eyebrow, .wm-serviceNumber, .wm-optionLabel { font-family: "Courier Prime", "Courier New", monospace; }
+.wm-wordmarkLabel { color: var(--muted); letter-spacing: 0.02em; font-size: 12px; }
+.wm-navigation { align-items: center; gap: clamp(22px, 3.2vw, 46px); display: flex; }
+.wm-navigation a { min-height: 44px; color: var(--ink); align-items: center; font-size: 14px; text-decoration: none; transition: color 0.14s; display: inline-flex; }
+.wm-navigation a:hover, .wm-footer a:hover, .wm-footerNav a:hover { color: var(--signal); }
+
+/* ---- Hero ---- */
+.wm-hero { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); align-items: center; gap: clamp(54px, 8vw, 118px); padding-block: clamp(76px, 8vw, 118px) clamp(92px, 10vw, 142px); display: grid; }
+.wm-heroCopy { padding-block: 10px; }
+.wm-eyebrow { color: var(--signal); letter-spacing: 0.045em; margin: 0 0 23px; font-size: 12px; line-height: 1.5; }
+.wm-hero h1 { letter-spacing: -0.078em; max-width: 10ch; margin: 0; font-size: clamp(58px, 6.15vw, 87px); font-weight: 700; line-height: 0.99; }
+.wm-heroDescription { color: rgb(78, 81, 76); max-width: 35rem; margin: 28px 0 0; font-size: clamp(16px, 1.45vw, 19px); line-height: 1.55; }
+.wm-primaryAction { background: var(--signal); color: rgb(255, 253, 248); justify-content: center; align-items: center; min-height: 54px; margin-top: 32px; padding: 0 23px; font-size: 14px; font-weight: 700; text-decoration: none; transition: background-color 0.14s, transform 0.14s; display: inline-flex; }
+.wm-primaryAction:hover { background: rgb(169, 60, 41); transform: translateY(-1px); }
+.wm-heroArtwork { aspect-ratio: 1.15 / 1; background: rgb(216, 198, 182); min-width: 0; margin: 0; position: relative; }
+.wm-heroImage { object-fit: cover; position: absolute; inset: 0; width: 100%; height: 100%; }
+.wm-artCaption { min-height: 43px; color: var(--ink); background: rgba(246, 244, 238, 0.94); justify-content: space-between; align-items: center; padding-inline: 13px; font-family: "Courier Prime", "Courier New", monospace; font-size: 11px; display: flex; position: absolute; bottom: 15px; left: 15px; right: 15px; }
+.wm-captionMark { color: var(--signal); letter-spacing: 0.03em; font-size: 12px; }
+
+/* ---- Services ---- */
+.wm-services { border-top: 1px solid var(--line); grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr); gap: clamp(60px, 10vw, 150px); padding-block: clamp(76px, 9vw, 128px) clamp(90px, 10vw, 144px); display: grid; }
+.wm-sectionIntro { max-width: 390px; }
+.wm-sectionIntro .wm-eyebrow { margin-bottom: 20px; }
+.wm-sectionIntro h2, .wm-engagement h2 { letter-spacing: -0.065em; margin: 0; font-size: clamp(36px, 4vw, 54px); font-weight: 700; line-height: 1.04; }
+.wm-sectionIntro > p:last-child { max-width: 340px; color: var(--muted); margin: 22px 0 0; font-size: 15px; line-height: 1.65; }
+.wm-serviceHighlights { border-top: 1px solid var(--line); gap: 0; margin: 24px 0 0; padding: 0; list-style: none; display: grid; }
+.wm-serviceHighlights li { border-bottom: 1px solid var(--line); padding: 13px 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.wm-serviceList { border-top: 1px solid var(--line); }
+.wm-serviceRow { border-bottom: 1px solid var(--line); grid-template-columns: 54px minmax(0, 1fr); gap: 17px; padding: 21px 0 22px; display: grid; }
+.wm-serviceNumber { color: var(--signal); padding-top: 4px; font-size: 12px; }
+.wm-serviceRow h3 { letter-spacing: -0.025em; margin: 0; font-size: clamp(17px, 1.7vw, 21px); font-weight: 700; }
+.wm-serviceRow p { color: var(--muted); margin: 6px 0 0; font-size: 14px; line-height: 1.55; }
+
+/* ---- Work ---- */
+.wm-work { border-top: 1px solid var(--line); padding-block: clamp(76px, 9vw, 128px); }
+.wm-workIntro { grid-template-columns: minmax(0, 1fr) minmax(250px, 0.72fr); align-items: end; gap: clamp(32px, 7vw, 96px); margin-bottom: clamp(34px, 5vw, 60px); display: grid; }
+.wm-workIntro .wm-eyebrow { margin-bottom: 19px; }
+.wm-workIntro h2 { letter-spacing: -0.065em; max-width: 12ch; margin: 0; font-size: clamp(36px, 4vw, 54px); font-weight: 700; line-height: 1.04; }
+.wm-workIntro > p { max-width: 390px; color: var(--muted); margin: 0 0 3px; font-size: 15px; line-height: 1.65; }
+.wm-workList { gap: 17px; display: grid; }
+.wm-projectRow { border: 1px solid var(--line); background: var(--card); grid-template-columns: minmax(0, 1.12fr) minmax(270px, 0.88fr); align-items: stretch; display: grid; }
+.wm-projectCard { min-width: 0; color: var(--ink); flex-direction: column; padding: 16px; text-decoration: none; display: flex; }
+.wm-projectMedia { aspect-ratio: 1.44 / 1; background: rgb(232, 228, 220); width: 100%; overflow: hidden; }
+.wm-projectImage { object-fit: cover; width: 100%; height: 100%; transition: transform 0.42s; display: block; }
+.wm-projectCard:hover .wm-projectImage { transform: scale(1.025); }
+.wm-projectMeta { justify-content: space-between; align-items: center; gap: 18px; padding-top: 15px; display: flex; }
+.wm-projectNumber, .wm-projectContextLabel { color: var(--signal); letter-spacing: 0.045em; text-transform: uppercase; font-family: "Courier Prime", "Courier New", monospace; font-size: 11px; line-height: 1.5; }
+.wm-projectName { letter-spacing: -0.035em; margin: 4px 0 0; font-size: clamp(18px, 2vw, 24px); font-weight: 700; line-height: 1.2; }
+.wm-projectVisit { color: var(--signal); white-space: nowrap; flex-shrink: 0; font-family: "Courier Prime", "Courier New", monospace; font-size: 11px; line-height: 1.5; }
+.wm-projectCard:hover .wm-projectVisit { color: rgb(132, 52, 38); text-underline-offset: 3px; text-decoration: underline; }
+.wm-projectContext { border-left: 1px solid var(--line); flex-direction: column; justify-content: center; min-width: 0; padding: clamp(24px, 3.3vw, 46px); display: flex; }
+.wm-projectContextLabel { margin: 0; }
+.wm-projectContext > p:last-child { max-width: 34ch; color: var(--ink); margin: 14px 0 0; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.55; }
+
+/* ---- Engagement + enquiry form ---- */
+.wm-engagement { background: var(--night); color: rgb(246, 244, 238); padding: clamp(42px, 6vw, 78px); }
+.wm-engagement .wm-eyebrow { color: rgb(239, 155, 121); margin-bottom: 19px; }
+.wm-engagementHeading { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); align-items: end; gap: 40px; display: grid; }
+.wm-engagementHeading .wm-eyebrow { grid-column: 1 / -1; margin-bottom: -24px; }
+.wm-engagement h2 { max-width: 10ch; }
+.wm-engagementOptions { border-top: 1px solid rgba(246, 244, 238, 0.3); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; margin-top: clamp(46px, 6vw, 76px); padding-top: 21px; display: grid; }
+.wm-engagementOptions article + article { border-left: 1px solid rgba(246, 244, 238, 0.3); padding-left: 36px; }
+.wm-optionLabel { color: rgb(239, 155, 121); font-size: 12px; }
+.wm-engagementOptions p { color: rgba(246, 244, 238, 0.82); max-width: 420px; margin: 12px 0 0; font-size: 16px; line-height: 1.6; }
+.wm-enquiryForm { border-top: 1px solid rgba(246, 244, 238, 0.3); max-width: 760px; margin-top: clamp(38px, 5vw, 62px); padding-top: 25px; }
+.wm-formNote { color: rgb(222, 219, 211); max-width: 620px; margin: 0 0 23px; font-size: 14px; line-height: 1.6; }
+.wm-formGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 22px; display: grid; }
+.wm-fieldGroup { flex-direction: column; gap: 8px; min-width: 0; display: flex; }
+.wm-fieldWide { grid-column: 1 / -1; }
+.wm-fieldLabel { color: rgb(240, 161, 132); font-family: "Courier Prime", "Courier New", monospace; font-size: 12px; }
+.wm-fieldInput, .wm-fieldTextarea { color: rgb(37, 39, 37); width: 100%; background: rgb(246, 244, 238); border: 1px solid rgb(216, 213, 204); border-radius: 0; font-size: 15px; line-height: 1.5; }
+.wm-fieldInput { min-height: 49px; padding: 11px 13px; }
+.wm-fieldTextarea { resize: vertical; min-height: 145px; padding: 12px 13px; }
+.wm-fieldInput:focus-visible, .wm-fieldTextarea:focus-visible { outline-offset: 3px; outline: rgb(239, 155, 121) solid 3px; }
+.wm-fieldInput[aria-invalid="true"], .wm-fieldTextarea[aria-invalid="true"] { border-color: rgb(240, 161, 132); }
+.wm-formFeedback { margin: 18px 0 0; font-size: 14px; line-height: 1.5; }
+.wm-formFeedback:empty { display: none; }
+.wm-formFeedbackError { color: rgb(255, 208, 189); }
+.wm-formFeedbackSuccess { color: rgb(215, 237, 198); }
+.wm-formFeedback a { color: inherit; }
+.wm-submitButton { background: var(--signal); color: rgb(255, 253, 248); cursor: pointer; border: 0; border-radius: 0; justify-content: center; align-items: center; min-height: 54px; margin-top: 24px; padding: 0 23px; font-family: inherit; font-size: 14px; font-weight: 700; transition: background-color 0.14s, transform 0.14s; display: inline-flex; }
+.wm-submitButton:hover:not(:disabled) { background: rgb(169, 60, 41); transform: translateY(-1px); }
+.wm-submitButton:focus-visible { outline-offset: 4px; outline: rgb(239, 155, 121) solid 3px; }
+.wm-submitButton:disabled { cursor: wait; background: rgb(132, 52, 38); }
+/* Honeypot-style hidden field is not used; Formspree handles spam filtering. */
+
+/* ---- Footer ---- */
+.wm-footer { min-height: 90px; color: var(--muted); grid-template-columns: 1fr auto auto; align-items: center; gap: 28px; font-size: 12px; display: grid; }
+.wm-footer a, .wm-footerNav a { color: var(--ink); text-decoration-line: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: color 0.14s; }
+.wm-footerNav { border-top: 1px solid var(--line); color: var(--muted); flex-wrap: wrap; gap: 8px 26px; padding-block: 18px 36px; font-size: 12px; display: flex; }
+.wm-site a:focus-visible { outline: 3px solid var(--signal); outline-offset: 4px; }
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wm-navigation a, .wm-primaryAction, .wm-submitButton, .wm-footer a, .wm-footerNav a, .wm-projectImage { transition: none; }
+  .wm-primaryAction:hover, .wm-submitButton:hover:not(:disabled), .wm-projectCard:hover .wm-projectImage { transform: none; }
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 900px) {
+  .wm-frame { width: min(100% - 56px, 760px); }
+  .wm-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 40px; padding-block: 80px 92px; }
+  .wm-hero h1 { font-size: clamp(54px, 7.2vw, 68px); }
+  .wm-heroArtwork { aspect-ratio: 0.95 / 1; }
+  .wm-services { grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr); gap: 48px; }
+  .wm-projectRow { grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.95fr); }
+  .wm-footer { grid-template-columns: 1fr 1fr; gap: 11px 20px; padding-block: 22px; }
+  .wm-footer span:nth-child(2) { grid-area: 2 / 1; }
+  .wm-footer a { grid-area: 1 / 2 / span 2; justify-self: end; }
+}
+
+/* ---- Phone ---- */
+@media (max-width: 640px) {
+  .wm-frame { width: calc(100% - 40px); }
+  .wm-header { min-height: 76px; }
+  .wm-wordmark { gap: 8px; }
+  .wm-wordmarkName { font-size: 26px; }
+  .wm-wordmarkLabel, .wm-wordmarkRule { display: none; }
+  .wm-navigation { gap: clamp(6px, 2vw, 10px); }
+  .wm-navigation a { white-space: nowrap; justify-content: center; min-width: 44px; font-size: 12px; }
+  .wm-hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 64px 82px; }
+  .wm-heroCopy { padding: 0; }
+  .wm-eyebrow { margin-bottom: 19px; font-size: 11px; }
+  .wm-hero h1 { max-width: 11ch; font-size: clamp(54px, 13.2vw, 66px); line-height: 0.98; }
+  .wm-heroDescription { max-width: 31rem; margin-top: 22px; font-size: 16px; }
+  .wm-primaryAction { min-height: 50px; margin-top: 25px; }
+  .wm-heroArtwork { aspect-ratio: 1.16 / 1; }
+  .wm-services { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 68px 76px; }
+  .wm-sectionIntro h2, .wm-engagement h2 { max-width: 13ch; font-size: 39px; }
+  .wm-sectionIntro > p:last-child { margin-top: 16px; }
+  .wm-serviceHighlights { margin-top: 19px; }
+  .wm-serviceRow { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding-block: 19px; }
+  .wm-serviceRow h3 { font-size: 18px; }
+  .wm-serviceRow p { font-size: 13px; }
+  .wm-work { padding-block: 68px 76px; }
+  .wm-workIntro { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 29px; }
+  .wm-workIntro .wm-eyebrow { margin-bottom: 17px; }
+  .wm-workIntro h2 { max-width: 14ch; font-size: 39px; }
+  .wm-workIntro > p { max-width: 34rem; font-size: 14px; }
+  .wm-workList { gap: 14px; }
+  .wm-projectRow { grid-template-columns: minmax(0, 1fr); }
+  .wm-projectCard { padding: 12px; }
+  .wm-projectMeta { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .wm-projectName { font-size: 20px; }
+  .wm-projectVisit { font-size: 12px; }
+  .wm-projectContext { border-top: 1px solid var(--line); border-left: 0; padding: 21px 20px 24px; }
+  .wm-projectContext > p:last-child { max-width: 38ch; margin-top: 10px; font-size: 16px; }
+  .wm-engagement { padding: 36px 25px 35px; }
+  .wm-engagementHeading { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .wm-engagementHeading .wm-eyebrow { grid-column: auto; margin-bottom: 19px; }
+  .wm-engagement h2 { max-width: 11ch; }
+  .wm-engagementOptions { grid-template-columns: minmax(0, 1fr); gap: 21px; margin-top: 38px; padding-top: 20px; }
+  .wm-engagementOptions article + article { border-top: 1px solid rgba(246, 244, 238, 0.3); border-left: 0; padding: 20px 0 0; }
+  .wm-engagementOptions p { margin-top: 8px; font-size: 15px; }
+  .wm-enquiryForm { margin-top: 36px; padding-top: 21px; }
+  .wm-formGrid { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .wm-fieldWide { grid-column: auto; }
+  .wm-submitButton { width: 100%; min-height: 52px; }
+  .wm-footer { grid-template-columns: minmax(0, 1fr); gap: 9px; padding-block: 21px 26px; font-size: 11px; }
+  .wm-footer span:nth-child(2), .wm-footer a { grid-area: auto; justify-self: start; }
+  .wm-footerNav { gap: 6px 18px; font-size: 11px; }
+}
+
+/* ---- Very small phones ---- */
+@media (max-width: 340px) {
+  .wm-frame { width: calc(100% - 32px); }
+  .wm-header { gap: 8px; }
+  .wm-wordmark { gap: 5px; }
+  .wm-wordmarkName { font-size: 23px; }
+  .wm-wordmarkLabel { font-size: 9px; }
+  .wm-navigation { gap: 4px; }
+  .wm-navigation a { justify-content: center; min-width: 44px; font-size: 11px; }
+}

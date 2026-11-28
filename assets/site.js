@@ -1,0 +1,94 @@
+/* Woolph Marketing — homepage behavior (scroll reveal + enquiry form) */
+(function () {
+  'use strict';
+
+  /* ── Scroll reveal ───────────────────────────────────────────────────────
+     Elements start visible (so the page works without JS), then are hidden
+     and revealed once they scroll into view. */
+  var reveals = document.querySelectorAll('.mk-reveal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reveals.length && 'IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute('data-state', 'shown');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    reveals.forEach(function (el) {
+      el.setAttribute('data-state', 'hidden');
+      io.observe(el);
+    });
+  }
+
+  /* ── Enquiry form → Formspree ────────────────────────────────────────────
+     Same endpoint and field names as the previous site (name, email,
+     company, message), so notification emails keep their format. */
+  var form = document.getElementById('enquiry');
+  var status = document.getElementById('form-status');
+  if (!form || !status) return;
+
+  var FALLBACK_EMAIL = 'woolphllc@gmail.com';
+
+  function setStatus(kind, text) {
+    status.className = 'wm-formFeedback ' + (kind === 'success' ? 'wm-formFeedbackSuccess' : 'wm-formFeedbackError');
+    status.textContent = text;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    // The form has `novalidate`, so run the browser's checks ourselves.
+    var fields = form.querySelectorAll('input, textarea');
+    var firstInvalid = null;
+    fields.forEach(function (f) {
+      var bad = !f.checkValidity();
+      f.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad && !firstInvalid) firstInvalid = f;
+    });
+    if (firstInvalid) {
+      firstInvalid.focus();
+      setStatus('error', 'Please fill in your name, a valid reply email, and a short message.');
+      return;
+    }
+
+    var btn = form.querySelector('.wm-submitButton');
+    var label = btn.textContent;
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Formspree responded ' + res.status);
+        form.reset();
+        setStatus('success', 'Thanks — your enquiry was sent. Woolph will reply by email.');
+      })
+      .catch(function () {
+        status.className = 'wm-formFeedback wm-formFeedbackError';
+        status.textContent = 'Something went wrong sending that. Please email ';
+        var a = document.createElement('a');
+        a.href = 'mailto:' + FALLBACK_EMAIL;
+        a.textContent = FALLBACK_EMAIL;
+        status.appendChild(a);
+        status.appendChild(document.createTextNode(' directly.'));
+      })
+      .then(function () {
+        btn.textContent = label;
+        btn.disabled = false;
+      });
+  });
+
+  // Clear the invalid flag as people fix a field.
+  form.addEventListener('input', function (e) {
+    if (e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) {
+      e.target.setAttribute('aria-invalid', 'false');
+    }
+  });
+})();
