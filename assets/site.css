@@ -223,3 +223,50 @@ ul { list-style: none; }
   .wm-navigation { gap: 4px; }
   .wm-navigation a { justify-content: center; min-width: 44px; font-size: 11px; }
 }
+
+/* ==========================================================================
+   Services detail + About (restored from the previous homepage)
+   ========================================================================== */
+.wm-serviceCol { min-width: 0; }
+.wm-serviceLead { color: var(--muted); max-width: 54ch; margin: 0 0 24px; font-size: 15px; line-height: 1.65; }
+.wm-serviceBullets { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; padding: 0; list-style: none; }
+.wm-serviceBullets li { position: relative; padding-left: 14px; color: var(--ink); font-size: 13px; line-height: 1.5; }
+.wm-serviceBullets li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 1px; background: var(--signal); }
+.wm-serviceMore { display: inline-block; margin-top: 14px; color: var(--signal); font-family: "Courier Prime", "Courier New", monospace; font-size: 12px; text-underline-offset: 3px; }
+.wm-serviceMore:hover { color: rgb(132, 52, 38); text-decoration: underline; }
+.wm-servicesCta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; border-top: 1px solid var(--line); padding-top: 28px; }
+.wm-servicesCta p { max-width: 58ch; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.wm-servicesCta .wm-primaryAction { margin-top: 0; }
+
+.wm-about { border-top: 1px solid var(--line); grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(48px, 8vw, 120px); padding-block: clamp(76px, 9vw, 128px); display: grid; }
+.wm-about h2 { letter-spacing: -0.065em; max-width: 12ch; margin: 0; font-size: clamp(36px, 4vw, 54px); font-weight: 700; line-height: 1.04; }
+.wm-about h2 em { color: var(--signal); font-style: normal; }
+.wm-aboutBody { display: grid; gap: 16px; max-width: 58ch; margin-top: 28px; color: rgb(78, 81, 76); font-size: 16px; line-height: 1.65; }
+.wm-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 38px; border-top: 1px solid var(--line); padding-top: 22px; }
+.wm-stats dt { order: 2; margin-top: 6px; color: var(--muted); font-family: "Courier Prime", "Courier New", monospace; font-size: 11px; letter-spacing: 0.045em; text-transform: uppercase; }
+.wm-stats dd { order: 1; margin: 0; font-size: clamp(32px, 3.6vw, 46px); font-weight: 700; letter-spacing: -0.06em; line-height: 1; }
+.wm-stats > div { display: flex; flex-direction: column; }
+.wm-portrait { margin: 0; max-width: 380px; aspect-ratio: 450 / 440; background: rgb(232, 228, 220); border: 1px solid var(--line); overflow: hidden; }
+.wm-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.wm-quote { max-width: 38ch; margin: 24px 0 32px; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.5; letter-spacing: -0.02em; font-weight: 700; }
+.wm-aboutAside .wm-eyebrow { margin-bottom: 14px; }
+.wm-stack { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.wm-stack li { border: 1px solid var(--line); background: var(--card); padding: 6px 12px; font-family: "Courier Prime", "Courier New", monospace; font-size: 12px; }
+
+@media (max-width: 900px) {
+  .wm-about { gap: 40px; }
+}
+@media (max-width: 640px) {
+  .wm-serviceLead { font-size: 14px; }
+  .wm-serviceBullets li { font-size: 12px; }
+  .wm-servicesCta { padding-top: 22px; }
+  .wm-servicesCta .wm-primaryAction { width: 100%; }
+  .wm-about { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 68px 76px; }
+  .wm-about h2 { max-width: 13ch; font-size: 39px; }
+  .wm-aboutBody { font-size: 15px; }
+  .wm-stats { gap: 10px; }
+}
+.wm-sectionIntro > p:not(.wm-eyebrow) { max-width: 340px; color: var(--muted); margin: 22px 0 0; font-size: 15px; line-height: 1.65; }
+.wm-services > .wm-anchor { position: absolute; width: 0; height: 0; overflow: hidden; }
+.wm-services { position: relative; }
+.wm-aboutAside { min-width: 0; }
