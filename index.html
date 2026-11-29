@@ -74,7 +74,6 @@
         "knowsAbout": [
           "Web design",
           "Marketing automation",
-          "GoHighLevel",
           "Local SEO",
           "Shopify",
           "Email marketing"
@@ -84,6 +83,9 @@
           "name": "Woolph Marketing services",
           "itemListElement": [
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website & landing page design", "url": "https://woolph.marketing/services/web-design-philadelphia/" } },
+            { "@type": "Offer", "name": "Launch: one-page site or lead magnet", "price": "350.00", "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "One-page website / lead magnet" } },
+            { "@type": "Offer", "name": "Business: multi-page website", "price": "750.00", "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "Multi-page website" } },
+            { "@type": "Offer", "name": "Storefront: website with e-commerce", "price": "1250.00", "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "E-commerce website" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Marketing automation" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lead generation" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Reputation management" } },
@@ -100,7 +102,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400..700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261127l" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261129a" />
 </head>
 <body>
 <main class="wm-site">
@@ -114,9 +116,10 @@
       </a>
       <nav class="wm-navigation" aria-label="Main navigation">
         <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
         <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a href="#engagement">How we work</a>
+        <a href="#engagement" class="wm-navSecondary">How we work</a>
         <a href="#enquiry">Contact</a>
       </nav>
     </header>
@@ -150,7 +153,7 @@
         </ul>
       </div>
       <div class="wm-serviceCol">
-        <p class="wm-serviceLead">Beyond building — ongoing managed services for businesses that need consistent execution without hiring in-house. Powered by GoHighLevel.</p>
+        <p class="wm-serviceLead">Beyond building — ongoing managed services for businesses that need consistent execution without hiring in-house.</p>
         <div class="wm-serviceList">
           <article class="wm-serviceRow"><span class="wm-serviceNumber">01</span><div><h3>Reputation Management</h3><p>Monitor, respond to, and grow your online reviews across Google, Yelp, and industry directories. Protect what people find when they search your name.</p><ul class="wm-serviceBullets"><li>Review monitoring &amp; alerts</li><li>Response templates &amp; management</li><li>Review generation campaigns</li><li>Sentiment reporting</li></ul></div></article>
           <article class="wm-serviceRow"><span class="wm-serviceNumber">02</span><div><h3>Social Media Management</h3><p>Consistent, on-brand content across your platforms — planned, created, and published on a schedule that fits your business.</p><ul class="wm-serviceBullets"><li>Content calendar &amp; planning</li><li>Caption writing &amp; creative direction</li><li>Scheduling &amp; publishing</li><li>Engagement monitoring</li></ul></div></article>
@@ -161,8 +164,93 @@
         </div>
       </div>
       <div class="wm-servicesCta">
-        <p>Services are available individually or as a bundled monthly retainer. Pricing discussed after a brief conversation about your goals.</p>
+        <p>Services are available individually or as a bundled monthly retainer. See website pricing below, or ask about a custom package.</p>
         <a class="wm-primaryAction" href="#enquiry">Talk about services</a>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="wm-pricing" id="pricing" aria-labelledby="pricing-title">
+      <header class="mk-reveal mk-fadeUp wm-pricingIntro">
+        <div>
+          <p class="wm-eyebrow">Website pricing</p>
+          <h2 id="pricing-title">Fixed price to build. Simple monthly plan to keep it working.</h2>
+        </div>
+        <p>Every site is custom-coded and yours to keep. Pick the build that fits, then add a Care plan so hosting, updates and small edits are handled for you.</p>
+      </header>
+
+      <div class="wm-tiers">
+        <article class="mk-reveal mk-fadeUp wm-tier">
+          <p class="wm-tierName"><span class="wm-serviceNumber">01</span> Launch</p>
+          <p class="wm-tierPrice"><span>$350</span> one-time</p>
+          <p class="wm-tierFor">A standalone one-page site or lead magnet for one offer, one audience, one call to action.</p>
+          <ul class="wm-serviceBullets">
+            <li>One mobile-first page</li>
+            <li>Lead form or booking link</li>
+            <li>Local SEO basics &amp; Google-ready markup</li>
+            <li>Live in about 3&ndash;5 business days</li>
+          </ul>
+          <p class="wm-tierCare">Care plan: <strong>$39/mo</strong></p>
+          <a class="wm-tierAction" href="#enquiry" data-plan="Launch — $350">Start with Launch</a>
+        </article>
+
+        <article class="mk-reveal mk-fadeUp wm-tier wm-tierFeatured">
+          <p class="wm-tierBadge">Recommended</p>
+          <p class="wm-tierName"><span class="wm-serviceNumber">02</span> Business</p>
+          <p class="wm-tierPrice"><span>$750</span> one-time</p>
+          <p class="wm-tierFor">A multi-page website for a small business, church or ministry that needs to be found and trusted.</p>
+          <ul class="wm-serviceBullets">
+            <li>Up to 5 pages (home, services, about, contact, plus one)</li>
+            <li>Contact and enquiry forms</li>
+            <li>On-page SEO, sitemap &amp; Google Business Profile alignment</li>
+            <li>Live in about 7 business days</li>
+          </ul>
+          <p class="wm-tierCare">Care plan: <strong>$59/mo</strong></p>
+          <a class="wm-tierAction" href="#enquiry" data-plan="Business — $750">Start with Business</a>
+        </article>
+
+        <article class="mk-reveal mk-fadeUp wm-tier">
+          <p class="wm-tierName"><span class="wm-serviceNumber">03</span> Storefront</p>
+          <p class="wm-tierPrice"><span>$1,250</span> one-time</p>
+          <p class="wm-tierFor">Everything in Business, plus a store so customers can buy or give online.</p>
+          <ul class="wm-serviceBullets">
+            <li>E-commerce or donation setup</li>
+            <li>Product pages &amp; secure checkout</li>
+            <li>Order and payment notifications</li>
+            <li>Live in about 10&ndash;14 business days</li>
+          </ul>
+          <p class="wm-tierCare">Care plan: <strong>$99/mo</strong></p>
+          <a class="wm-tierAction" href="#enquiry" data-plan="Storefront — $1,250">Start with Storefront</a>
+        </article>
+      </div>
+
+      <div class="wm-pricingCare">
+        <div>
+          <p class="wm-eyebrow">Care plan &middot; monthly</p>
+          <h3>What the monthly plan covers</h3>
+        </div>
+        <ul class="wm-serviceBullets">
+          <li>Hosting, SSL &amp; uptime monitoring</li>
+          <li>Security and software updates</li>
+          <li>Small content edits each month</li>
+          <li>Form and lead-notification upkeep</li>
+          <li>Monthly check-in on traffic and search</li>
+        </ul>
+      </div>
+
+      <div class="wm-pricingAddons">
+        <p class="wm-eyebrow">Optional growth add-ons &middot; monthly</p>
+        <ul class="wm-serviceHighlights">
+          <li><span>Missed-call text-back</span><span>$97/mo</span></li>
+          <li><span>Reputation management</span><span>$197/mo</span></li>
+          <li><span>Social media posting</span><span>$147/mo</span></li>
+          <li><span>All three together</span><span>$297/mo</span></li>
+        </ul>
+      </div>
+
+      <div class="wm-servicesCta">
+        <p>50% to start, 50% at launch. A Care plan is optional, but most clients keep one. Not sure which fits? Tell Woolph what you need and get a straight recommendation.</p>
+        <a class="wm-primaryAction" href="#enquiry">Ask about pricing</a>
       </div>
     </section>
 
@@ -278,6 +366,16 @@
           <div class="wm-fieldGroup wm-fieldWide">
             <label class="wm-fieldLabel" for="enquiry-organization">Organization <span>(optional)</span></label>
             <input class="wm-fieldInput" id="enquiry-organization" name="company" autocomplete="organization" aria-invalid="false">
+          </div>
+          <div class="wm-fieldGroup wm-fieldWide">
+            <label class="wm-fieldLabel" for="enquiry-plan">Interested in <span>(optional)</span></label>
+            <select class="wm-fieldInput" id="enquiry-plan" name="plan">
+              <option value="">Not sure yet</option>
+              <option>Launch — $350</option>
+              <option>Business — $750</option>
+              <option>Storefront — $1,250</option>
+              <option>Care plan / growth add-ons</option>
+            </select>
           </div>
           <div class="wm-fieldGroup wm-fieldWide">
             <label class="wm-fieldLabel" for="enquiry-goals">Your goals or message</label>

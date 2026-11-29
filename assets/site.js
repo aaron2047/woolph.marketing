@@ -56,6 +56,14 @@
     }, 500);
   }
 
+  /* Pricing buttons preselect the enquiry form's plan field */
+  document.querySelectorAll('[data-plan]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var sel = document.getElementById('enquiry-plan');
+      if (sel) sel.value = a.getAttribute('data-plan');
+    });
+  });
+
   /* ── Enquiry form → Formspree ────────────────────────────────────────────
      Same endpoint and field names as the previous site (name, email,
      company, message), so notification emails keep their format. */
