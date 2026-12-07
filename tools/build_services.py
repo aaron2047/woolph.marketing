@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from services_content import SERVICES, AUDIENCE_LABELS  # noqa: E402
 
 BASE = "https://woolph.marketing"
-CSS_V = "20261207c"
+CSS_V = "20261207d"
 JS_V = "20261207c"
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 
@@ -31,6 +31,22 @@ def enquiry_form(service_name):
     return form.replace('novalidate>', 'novalidate>' + hidden, 1)
 
 
+def hero_figure(s):
+    im = s.get("image")
+    if not im:
+        return ""
+    base = "https://images.unsplash.com/" + im["id"]
+    q = "&fit=crop&crop=entropy&auto=format&q=70"
+    srcset = ", ".join(f"{base}?w={w}&h={round(w / 1.15)}{q} {w}w" for w in (480, 760, 1100, 1500))
+    ref = "?utm_source=woolph_marketing&utm_medium=referral"
+    return f"""      <figure class="wm-heroArtwork wm-svcArtwork">
+        <img class="wm-heroImage" src="{base}?w=1100&h=957{q}" srcset="{srcset}"
+             sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 900px) 45vw, 640px"
+             width="1100" height="957" alt="{e(im['alt'])}" fetchpriority="high" decoding="async">
+        <figcaption class="wm-artCaption"><span>Photo: <a href="https://unsplash.com/@{im['user']}{ref}" rel="noopener" target="_blank">{e(im['credit'])}</a> / <a href="https://unsplash.com/{ref}" rel="noopener" target="_blank">Unsplash</a></span><span class="wm-captionMark">WM</span></figcaption>
+      </figure>"""
+
+
 def jsonld(s):
     url = f"{BASE}/services/{s['slug']}/"
     graph = [
@@ -41,6 +57,7 @@ def jsonld(s):
             "serviceType": s["name"],
             "description": s["desc"],
             "url": url,
+            **({"image": f"https://images.unsplash.com/{s['image']['id']}?w=1200&h=630&fit=crop&auto=format&q=70"} if s.get("image") else {}),
             "provider": {"@id": f"{BASE}/#business"},
             "areaServed": [
                 {"@type": "City", "name": "Philadelphia"},
@@ -179,13 +196,16 @@ def page(s):
     </nav>
 
     <section class="wm-svcHero" aria-labelledby="svc-title">
-      <p class="wm-eyebrow">{s['num']} · {e(s['name'])} · Philadelphia</p>
-      <h1 id="svc-title">{e(s['h1'])}</h1>
-      <p class="wm-heroDescription">{e(s['lead'])}</p>
-      <div class="wm-svcActions">
-        <a class="wm-primaryAction" href="#enquiry">Talk about {e(s['short'].lower())}</a>
-        <a class="wm-svcSecondary" href="/#work">See the work</a>
+      <div class="wm-svcHeroCopy">
+        <p class="wm-eyebrow">{s['num']} · {e(s['name'])} · Philadelphia</p>
+        <h1 id="svc-title">{e(s['h1'])}</h1>
+        <p class="wm-heroDescription">{e(s['lead'])}</p>
+        <div class="wm-svcActions">
+          <a class="wm-primaryAction" href="#enquiry">Talk about {e(s['short'].lower())}</a>
+          <a class="wm-svcSecondary" href="/#work">See the work</a>
+        </div>
       </div>
+{hero_figure(s)}
     </section>
 
     <section class="wm-services wm-svcIncluded" aria-labelledby="included-title">

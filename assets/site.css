@@ -349,3 +349,15 @@ ul { list-style: none; }
 }
 @media (prefers-reduced-motion: reduce) { .wm-header { transition: none; } }
 .wm-site { overflow-x: clip; }
+
+/* ---- Service page hero with photo ---- */
+.wm-svcHero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); align-items: center; gap: clamp(40px, 6vw, 96px); }
+.wm-svcHero h1 { max-width: 13ch; font-size: clamp(42px, 4.9vw, 70px); }
+.wm-svcArtwork { aspect-ratio: 1.15 / 1; }
+.wm-svcArtwork .wm-artCaption a { color: inherit; text-underline-offset: 3px; text-decoration-color: rgba(37, 39, 37, 0.35); }
+.wm-svcArtwork .wm-artCaption a:hover { color: var(--signal); }
+@media (max-width: 900px) {
+  .wm-svcHero { grid-template-columns: minmax(0, 1fr); }
+  .wm-svcArtwork { aspect-ratio: 1.5 / 1; }
+}
+@media (max-width: 640px) { .wm-svcArtwork { aspect-ratio: 1.2 / 1; } }

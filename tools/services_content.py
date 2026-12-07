@@ -5,6 +5,7 @@ AUDIENCE_LABELS = ("Small businesses", "Churches", "Ministries")
 SERVICES = [
     {
         "slug": "reputation-management-philadelphia",
+        "image": {"id": "photo-1753351052617-62818ffc9173", "alt": "Two café owners standing proudly behind their counter", "credit": "Vitaly Gariev", "user": "silverkblack"},
         "num": "01",
         "name": "Reputation Management",
         "short": "Reputation management",
@@ -41,6 +42,7 @@ SERVICES = [
     },
     {
         "slug": "social-media-management-philadelphia",
+        "image": {"id": "photo-1758273239210-59fea02475eb", "alt": "A young woman filming herself with a camera for social media", "credit": "Vitaly Gariev", "user": "silverkblack"},
         "num": "02",
         "name": "Social Media Management",
         "short": "Social media management",
@@ -77,6 +79,7 @@ SERVICES = [
     },
     {
         "slug": "email-marketing-philadelphia",
+        "image": {"id": "photo-1515378960530-7c0da6231fb1", "alt": "A person working on a laptop at a wooden desk", "credit": "Christin Hume", "user": "christinhumephoto"},
         "num": "03",
         "name": "Email Campaigns",
         "short": "Email marketing",
@@ -113,6 +116,7 @@ SERVICES = [
     },
     {
         "slug": "lead-generation-philadelphia",
+        "image": {"id": "photo-1537511446984-935f663eb1f4", "alt": "A smiling business owner taking a call at his desk", "credit": "bruce mars", "user": "brucemars"},
         "num": "04",
         "name": "Lead Generation",
         "short": "Lead generation",
@@ -149,6 +153,7 @@ SERVICES = [
     },
     {
         "slug": "web-design-philadelphia",
+        "image": {"id": "photo-1522542550221-31fd19575a2d", "alt": "Watercolor wireframe sketches of website page layouts", "credit": "Hal Gatewood", "user": "halacious"},
         "num": "05",
         "name": "Website & Landing Pages",
         "short": "Website design",
@@ -191,6 +196,7 @@ SERVICES = [
     },
     {
         "slug": "marketing-automation-philadelphia",
+        "image": {"id": "photo-1526045612212-70caf35c14df", "alt": "A hand holding a smartphone, close up", "credit": "freestocks", "user": "freestocks"},
         "num": "06",
         "name": "Marketing Automation",
         "short": "Marketing automation",
