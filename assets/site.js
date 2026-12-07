@@ -83,7 +83,7 @@
     });
     if (firstInvalid) {
       firstInvalid.focus();
-      setStatus('error', 'Please fill in your name, a valid reply email, and a short message.');
+      setStatus('error', 'Please fill in your name, a valid reply email, a phone number, and a short message.');
       return;
     }
 
