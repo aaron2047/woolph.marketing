@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from services_content import SERVICES, AUDIENCE_LABELS  # noqa: E402
 
 BASE = "https://woolph.marketing"
-CSS_V = "20261207d"
+CSS_V = "20261207e"
 JS_V = "20261207c"
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 
@@ -43,7 +43,6 @@ def hero_figure(s):
         <img class="wm-heroImage" src="{base}?w=1100&h=957{q}" srcset="{srcset}"
              sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 900px) 45vw, 640px"
              width="1100" height="957" alt="{e(im['alt'])}" fetchpriority="high" decoding="async">
-        <figcaption class="wm-artCaption"><span>Photo: <a href="https://unsplash.com/@{im['user']}{ref}" rel="noopener" target="_blank">{e(im['credit'])}</a> / <a href="https://unsplash.com/{ref}" rel="noopener" target="_blank">Unsplash</a></span><span class="wm-captionMark">WM</span></figcaption>
       </figure>"""
 
 
