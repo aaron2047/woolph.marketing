@@ -2,6 +2,14 @@
 (function () {
   'use strict';
 
+  /* Sticky header: compact state once the page is scrolled */
+  var header = document.querySelector('.wm-header');
+  if (header) {
+    var setScrolled = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', setScrolled, { passive: true });
+    setScrolled();
+  }
+
   /* ── Scroll reveal ───────────────────────────────────────────────────────
      Elements start visible (so the page works without JS), then are hidden
      and revealed once they scroll into view. */
