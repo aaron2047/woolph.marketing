@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from services_content import SERVICES, AUDIENCE_LABELS  # noqa: E402
 
 BASE = "https://woolph.marketing"
-CSS_V = "20261207f"
+CSS_V = "20261207g"
 JS_V = "20261207f"
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 

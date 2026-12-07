@@ -427,3 +427,10 @@ select.wm-fieldInput { appearance: auto; }
   .wm-pricingIntro h1 { font-size: 38px; }
   .wm-navigation .wm-navSecondary { display: none; }
 }
+.wm-pricingHosting { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 40px; margin-top: clamp(28px, 3.5vw, 40px); border: 1px solid var(--line); background: var(--card); padding: clamp(20px, 2.6vw, 32px); }
+.wm-pricingHosting h2 { margin-top: 10px; font-size: clamp(20px, 2vw, 26px); font-weight: 700; letter-spacing: -0.03em; }
+.wm-pricingHosting .wm-eyebrow { margin: 0; }
+.wm-pricingHosting .wm-pricingNote { max-width: 58ch; }
+.wm-hostingPrice { color: var(--muted); font-family: "Courier Prime", "Courier New", monospace; font-size: 13px; white-space: nowrap; }
+.wm-hostingPrice span { color: var(--ink); font-family: Arimo, Arial, sans-serif; font-size: clamp(40px, 4.2vw, 56px); font-weight: 700; letter-spacing: -0.07em; }
+@media (max-width: 640px) { .wm-pricingHosting { grid-template-columns: minmax(0, 1fr); } }

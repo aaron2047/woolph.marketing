@@ -46,10 +46,12 @@ ADDONS = [
     ("Social media posting", 149, "/services/social-media-management-philadelphia/", "A planned monthly calendar, written and scheduled for you."),
 ]
 BUNDLE = 297  # all three add-ons
+HOSTING = 20  # hosting-only plan, no Care plan
 
 FAQS = [
     ("Why is there a monthly Care plan?", "A website needs hosting, security updates, and small changes to stay useful. The Care plan covers all of that for a flat monthly price, so you never get a surprise bill for keeping your site online."),
-    ("Is the Care plan required?", "No. You own your site either way. Without a Care plan you arrange your own hosting and updates, or Woolph can hand over a simple workflow so you can manage it yourself."),
+    ("Is the Care plan required?", "No. You own your site either way. If you only need your site kept online, choose Hosting only for $20 a month: hosting, SSL, and uptime monitoring, with edits and updates billed when you need them. Or host it yourself and Woolph can hand over a simple workflow so you can manage it."),
+    ("What is the difference between Hosting only and a Care plan?", "Hosting only keeps your site online and secure for $20 a month. A Care plan adds security and software updates, monthly content edits, form upkeep, and a monthly check-in on traffic and search."),
     ("How do payments work?", "Builds are 50% to start and 50% at launch. Care plans and add-ons are billed monthly, with no long-term contract. Pay for a Care plan a year in advance and get two months free."),
     ("Do I own my website?", "Yes. Your domain, your content, and your site belong to you. Sites are custom-coded, not locked inside a website-builder subscription."),
     ("How does online giving work for churches and ministries?", "Giving pages are connected to a secure payment provider so members and supporters can give once or set up recurring gifts from their phone. The payment provider's standard processing fees apply to each gift."),
@@ -74,6 +76,11 @@ def jsonld():
             "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{t['care']}.00", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}},
             "itemOffered": {"@type": "Service", "name": "Website Care plan: hosting, updates and edits"},
         })
+    offers.append({
+        "@type": "Offer", "name": "Hosting only", "priceCurrency": "USD", "url": f"{BASE}/pricing/",
+        "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{HOSTING}.00", "priceCurrency": "USD", "unitCode": "MON"},
+        "itemOffered": {"@type": "Service", "name": "Website hosting, SSL and uptime monitoring"},
+    })
     for name, price, href, _ in ADDONS:
         offers.append({
             "@type": "Offer", "name": name, "priceCurrency": "USD", "url": BASE + href,
@@ -103,6 +110,7 @@ def form():
             <select class="wm-fieldInput" id="enquiry-plan" name="plan">
               <option value="">Not sure yet</option>
 {options}
+              <option>Hosting only — {money(HOSTING)}/mo</option>
               <option>Growth add-ons only</option>
             </select>
           </div>
@@ -213,6 +221,15 @@ def page():
           <p class="wm-pricingNote">Pay a year in advance and get two months free.</p>
         </div>
         <ul class="wm-serviceBullets">{care}</ul>
+      </div>
+
+      <div class="wm-pricingHosting">
+        <div>
+          <p class="wm-eyebrow">Hosting only · monthly</p>
+          <h2>Just need it kept online?</h2>
+          <p class="wm-pricingNote">Fast hosting, SSL certificate and uptime monitoring for any Woolph site. Edits and updates are billed only when you need them.</p>
+        </div>
+        <p class="wm-hostingPrice"><span>{money(HOSTING)}</span>/mo</p>
       </div>
 
       <div class="wm-pricingAddons">
