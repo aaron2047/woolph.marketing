@@ -186,7 +186,7 @@ SERVICES = [
             ("Ms. Darkchild", "Client · Live", "A comedy and entertainment brand site with a self-serve admin, so the client uploads her own content and manages her calendar without a developer.", "https://msdarkchildcomedy.com/", "Visit website ↗"),
         ],
         "faqs": [
-            ("How much does a website cost?", "It depends on scope: a single landing page is a different project from a full site with booking, giving, and automation. Services are available individually or as a bundled monthly retainer, scoped to what your organization needs."),
+            ("How much does a website cost?", "Builds are fixed-price: $350 for a one-page site or lead magnet, $750 for a multi-page website, and $1,250 for a site with an online store or online giving. A monthly Care plan from $39 covers hosting, updates, and small edits. See the pricing page for details."),
             ("Can you add online giving for our church or ministry?", "Yes. Giving and donation pages can be built into the site with a secure payment provider, including recurring gifts, so members and supporters can give from their phone."),
             ("Can I update the site myself?", "If you want to. Sites like Children of Paradise and Ms. Darkchild were built with self-serve workflows so staff or the owner manage content without a developer. If you would rather not touch it, changes are handled on a maintenance plan."),
             ("Will the site rank on Google?", "No one can honestly promise rankings. What is built in is the foundation: fast pages, clean structure, structured data, and local-search basics, which can be paired with Google Business Profile setup and review generation."),

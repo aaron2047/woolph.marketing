@@ -1,0 +1,281 @@
+"""Build /pricing/index.html in the homepage (wm-) design.
+
+Run from the repo root:  python3 tools/build_pricing.py
+Edit prices and copy in the PRICING dict below.
+"""
+import html
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from build_services import BASE, CSS_V, JS_V, enquiry_form  # noqa: E402
+from services_content import SERVICES  # noqa: E402
+
+e = lambda t: html.escape(t, quote=True)
+
+TIERS = [
+    {
+        "num": "01", "name": "Launch", "price": 350, "care": 39, "featured": False,
+        "for": "A standalone one-page site or lead magnet: one offer, one audience, one clear next step.",
+        "bullets": ["One mobile-first page", "Lead form or booking link", "Local SEO basics & Google-ready markup", "Live in about 3–5 business days"],
+    },
+    {
+        "num": "02", "name": "Business", "price": 750, "care": 59, "featured": True,
+        "for": "A multi-page website for a small business, church or ministry that needs to be found and trusted.",
+        "bullets": ["Up to 5 pages (home, services, about, contact, plus one)", "Contact & enquiry forms with lead notifications", "On-page SEO, sitemap & Google Business Profile alignment", "Live in about 7 business days"],
+    },
+    {
+        "num": "03", "name": "Storefront & Giving", "price": 1250, "care": 99, "featured": False,
+        "for": "Everything in Business, plus a way to take payments: an online store, or online giving for churches and ministries.",
+        "bullets": ["Online store or giving page (tithes, offerings, recurring gifts)", "Product or giving pages with secure checkout", "Order, payment & gift notifications", "Live in about 10–14 business days"],
+    },
+]
+
+CARE = [
+    "Hosting, SSL certificate & uptime monitoring",
+    "Security and software updates",
+    "Small content edits every month (text, photos, events, service times)",
+    "Form and lead-notification upkeep",
+    "Monthly check-in on traffic and search",
+]
+
+ADDONS = [
+    ("Missed-call text-back", 49, "/services/marketing-automation-philadelphia/", "Every missed caller gets an instant text from your business."),
+    ("Reputation management", 149, "/services/reputation-management-philadelphia/", "Review requests, monitoring, and replies to every review."),
+    ("Social media posting", 149, "/services/social-media-management-philadelphia/", "A planned monthly calendar, written and scheduled for you."),
+]
+BUNDLE = 297  # all three add-ons
+
+FAQS = [
+    ("Why is there a monthly Care plan?", "A website needs hosting, security updates, and small changes to stay useful. The Care plan covers all of that for a flat monthly price, so you never get a surprise bill for keeping your site online."),
+    ("Is the Care plan required?", "No. You own your site either way. Without a Care plan you arrange your own hosting and updates, or Woolph can hand over a simple workflow so you can manage it yourself."),
+    ("How do payments work?", "Builds are 50% to start and 50% at launch. Care plans and add-ons are billed monthly, with no long-term contract. Pay for a Care plan a year in advance and get two months free."),
+    ("Do I own my website?", "Yes. Your domain, your content, and your site belong to you. Sites are custom-coded, not locked inside a website-builder subscription."),
+    ("How does online giving work for churches and ministries?", "Giving pages are connected to a secure payment provider so members and supporters can give once or set up recurring gifts from their phone. The payment provider's standard processing fees apply to each gift."),
+    ("What if I need something that isn't listed?", "Larger sites, booking systems, memberships, and custom features are quoted separately. Send an enquiry with what you need and you'll get a straight answer."),
+]
+
+
+def money(n):
+    return f"${n:,}"
+
+
+def jsonld():
+    offers = []
+    for t in TIERS:
+        offers.append({
+            "@type": "Offer", "name": f"{t['name']} website build", "price": f"{t['price']}.00", "priceCurrency": "USD",
+            "description": t["for"], "url": f"{BASE}/pricing/",
+            "itemOffered": {"@type": "Service", "name": f"{t['name']} website", "provider": {"@id": f"{BASE}/#business"}},
+        })
+        offers.append({
+            "@type": "Offer", "name": f"{t['name']} Care plan", "priceCurrency": "USD", "url": f"{BASE}/pricing/",
+            "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{t['care']}.00", "priceCurrency": "USD", "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}},
+            "itemOffered": {"@type": "Service", "name": "Website Care plan: hosting, updates and edits"},
+        })
+    for name, price, href, _ in ADDONS:
+        offers.append({
+            "@type": "Offer", "name": name, "priceCurrency": "USD", "url": BASE + href,
+            "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{price}.00", "priceCurrency": "USD", "unitCode": "MON"},
+            "itemOffered": {"@type": "Service", "name": name},
+        })
+    graph = [
+        {"@type": "WebPage", "@id": f"{BASE}/pricing/#page", "url": f"{BASE}/pricing/", "name": "Website pricing",
+         "isPartOf": {"@id": f"{BASE}/#website"}, "about": {"@id": f"{BASE}/#business"}},
+        {"@type": "OfferCatalog", "name": "Woolph Marketing website pricing", "itemListElement": offers},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Pricing", "item": f"{BASE}/pricing/"}]},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]},
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
+
+
+def form():
+    f = enquiry_form("Pricing page")
+    options = "\n".join(
+        f"              <option>{e(t['name'])} — {money(t['price'])} + Care {money(t['care'])}/mo</option>" for t in TIERS
+    )
+    select = f"""          <div class="wm-fieldGroup wm-fieldWide">
+            <label class="wm-fieldLabel" for="enquiry-plan">Interested in <span>(optional)</span></label>
+            <select class="wm-fieldInput" id="enquiry-plan" name="plan">
+              <option value="">Not sure yet</option>
+{options}
+              <option>Growth add-ons only</option>
+            </select>
+          </div>
+"""
+    anchor = '          <div class="wm-fieldGroup wm-fieldWide">\n            <label class="wm-fieldLabel" for="enquiry-goals">'
+    assert anchor in f
+    return f.replace(anchor, select + anchor, 1)
+
+
+def page():
+    title = "Website Pricing for Small Business & Churches | Woolph"
+    desc = "Fixed-price websites from $350 plus Care plans from $39/mo for hosting, updates and edits. For Philadelphia small businesses, churches and ministries."
+    url = f"{BASE}/pricing/"
+
+    tiers = []
+    for t in TIERS:
+        badge = '\n          <p class="wm-tierBadge">Most popular</p>' if t["featured"] else ""
+        bullets = "".join(f"<li>{e(b)}</li>" for b in t["bullets"])
+        plan = f"{t['name']} — {money(t['price'])} + Care {money(t['care'])}/mo"
+        tiers.append(f"""        <article class="wm-tier{' wm-tierFeatured' if t['featured'] else ''}">{badge}
+          <p class="wm-tierName"><span class="wm-serviceNumber">{t['num']}</span> {e(t['name'])}</p>
+          <p class="wm-tierPrice"><span>{money(t['price'])}</span> one-time build</p>
+          <p class="wm-tierFor">{e(t['for'])}</p>
+          <ul class="wm-serviceBullets">{bullets}</ul>
+          <p class="wm-tierCare">then <strong>{money(t['care'])}/mo</strong> Care plan</p>
+          <a class="wm-tierAction" href="#enquiry" data-plan="{e(plan)}">Start with {e(t['name'].split(' ')[0])}</a>
+        </article>""")
+    care = "".join(f"<li>{e(c)}</li>" for c in CARE)
+    addons = "\n".join(
+        f'          <li><span><a href="{href}">{e(n)}</a><small>{e(d)}</small></span><span>{money(p)}/mo</span></li>'
+        for n, p, href, d in ADDONS
+    )
+    separate = sum(p for _, p, _, _ in ADDONS)
+    faqs = "\n".join(f"        <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQS)
+    footer_links = "\n".join(f'      <a href="/services/{x["slug"]}/">{e(x["name"])}</a>' for x in SERVICES)
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{e(title)}</title>
+  <meta name="description" content="{e(desc)}" />
+  <link rel="canonical" href="{url}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f6f4ee" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:site_name" content="Woolph Marketing" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{e(title)}" />
+  <meta property="og:description" content="{e(desc)}" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:image" content="{BASE}/images/og-image-2026.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{e(title)}" />
+  <meta name="twitter:description" content="{e(desc)}" />
+  <meta name="twitter:image" content="{BASE}/images/og-image-2026.png" />
+  <script type="application/ld+json">
+{jsonld()}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400..700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css?v={CSS_V}" />
+</head>
+<body>
+<main class="wm-site">
+  <div class="wm-frame">
+
+    <header class="wm-header">
+      <a class="wm-wordmark" href="/" aria-label="Woolph Marketing home">
+        <span class="wm-wordmarkName">woolph</span>
+        <span class="wm-wordmarkRule" aria-hidden="true"></span>
+        <span class="wm-wordmarkLabel">marketing</span>
+      </a>
+      <nav class="wm-navigation" aria-label="Main navigation">
+        <a href="/#services">Services</a>
+        <a href="/pricing/" aria-current="page">Pricing</a>
+        <a href="/#work">Work</a>
+        <a href="#enquiry">Contact</a>
+      </nav>
+    </header>
+
+    <nav class="wm-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Pricing</span>
+    </nav>
+
+    <section class="wm-pricing wm-pricingPage" aria-labelledby="pricing-title">
+      <header class="wm-pricingIntro">
+        <div>
+          <p class="wm-eyebrow">Website pricing · Small businesses, churches &amp; ministries</p>
+          <h1 id="pricing-title">One fixed price to build. One small monthly plan to keep it working.</h1>
+        </div>
+        <p>Every site is custom-coded and yours to keep. Choose the build that fits, then add a Care plan so hosting, updates and small edits are handled for you, with no long-term contract.</p>
+      </header>
+
+      <div class="wm-tiers">
+{chr(10).join(tiers)}
+      </div>
+
+      <div class="wm-pricingCare">
+        <div>
+          <p class="wm-eyebrow">Care plan · monthly</p>
+          <h2>What every Care plan covers</h2>
+          <p class="wm-pricingNote">Pay a year in advance and get two months free.</p>
+        </div>
+        <ul class="wm-serviceBullets">{care}</ul>
+      </div>
+
+      <div class="wm-pricingAddons">
+        <div class="wm-pricingAddonsHead">
+          <p class="wm-eyebrow">Growth add-ons · monthly</p>
+          <h2>Add more when you're ready to grow</h2>
+        </div>
+        <ul class="wm-serviceHighlights">
+{addons}
+          <li class="wm-addonBundle"><span><strong>All three together</strong><small>Save {money(separate - BUNDLE)} a month compared with adding them separately.</small></span><span>{money(BUNDLE)}/mo</span></li>
+        </ul>
+      </div>
+
+      <div class="wm-servicesCta">
+        <p>Builds are 50% to start and 50% at launch. Not sure which fits? Tell Woolph what you need and get a straight recommendation.</p>
+        <a class="wm-primaryAction" href="#enquiry">Ask about pricing</a>
+      </div>
+    </section>
+
+    <section class="wm-svcSection wm-svcFaqWrap" aria-labelledby="faq-title">
+      <div class="wm-svcSectionHead">
+        <p class="wm-eyebrow">FAQ</p>
+        <h2 id="faq-title">Pricing questions, answered</h2>
+      </div>
+      <div class="wm-svcFaq">
+{faqs}
+      </div>
+    </section>
+
+    <section class="wm-engagement wm-svcContact" aria-labelledby="contact-title">
+      <div class="wm-engagementHeading">
+        <p class="wm-eyebrow">Start a conversation</p>
+        <h2 id="contact-title">Tell Woolph what you need.</h2>
+        <p class="wm-svcContactNote">You'll work with Aaron Williams directly: the person who plans the strategy also builds it, with no handoffs. Expect a reply within two business days.</p>
+      </div>
+{form()}
+    </section>
+
+    <footer class="wm-footer">
+      <span>Woolph Marketing</span>
+      <span>Digital marketing for small businesses, churches &amp; ministries</span>
+      <a href="#enquiry">Contact Woolph</a>
+    </footer>
+    <nav class="wm-footerNav" aria-label="Services">
+{footer_links}
+      <a href="/pricing/">Pricing</a>
+    </nav>
+    <nav class="wm-footerNav wm-footerNavPlain" aria-label="Contact">
+      <a href="tel:+12159893221">(215) 989-3221</a>
+      <a href="mailto:woolphllc@gmail.com">woolphllc@gmail.com</a>
+      <span>&copy; 2026 Woolph LLC · Philadelphia, PA</span>
+    </nav>
+
+  </div>
+</main>
+<script src="/assets/site.js?v={JS_V}" defer></script>
+</body>
+</html>
+"""
+
+
+if __name__ == "__main__":
+    os.makedirs("pricing", exist_ok=True)
+    with open("pricing/index.html", "w", encoding="utf-8") as fh:
+        fh.write(page())
+    print("wrote pricing/index.html")

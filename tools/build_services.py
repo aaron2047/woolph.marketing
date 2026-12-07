@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from services_content import SERVICES, AUDIENCE_LABELS  # noqa: E402
 
 BASE = "https://woolph.marketing"
-CSS_V = "20261207e"
-JS_V = "20261207c"
+CSS_V = "20261207f"
+JS_V = "20261207f"
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 
 e = lambda t: html.escape(t, quote=True)
@@ -184,6 +184,7 @@ def page(s):
       </a>
       <nav class="wm-navigation" aria-label="Main navigation">
         <a href="/#services">Services</a>
+        <a href="/pricing/">Pricing</a>
         <a href="/#work">Work</a>
         <a href="/#about">About</a>
         <a href="#enquiry">Contact</a>
@@ -274,6 +275,7 @@ def page(s):
     </footer>
     <nav class="wm-footerNav" aria-label="Services">
 {footer_links}
+      <a href="/pricing/">Pricing</a>
     </nav>
     <nav class="wm-footerNav wm-footerNavPlain" aria-label="Contact">
       <a href="tel:+12159893221">(215) 989-3221</a>
