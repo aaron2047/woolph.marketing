@@ -47,14 +47,17 @@ ADDONS = [
 ]
 BUNDLE = 297  # all three add-ons
 HOSTING = 20  # hosting-only plan, no Care plan
+EDIT_RATE = 75  # per hour, for sites without a Care plan
+EDIT_BLOCK = "30-minute"  # billing increment
 
 FAQS = [
     ("Why is there a monthly Care plan?", "A website needs hosting, security updates, and small changes to stay useful. The Care plan covers all of that for a flat monthly price, so you never get a surprise bill for keeping your site online."),
-    ("Is the Care plan required?", "No. You own your site either way. If you only need your site kept online, choose Hosting only for $20 a month: hosting, SSL, and uptime monitoring, with edits and updates billed when you need them. Or host it yourself and Woolph can hand over a simple workflow so you can manage it."),
+    ("Is the Care plan required?", "No. You own your site either way. If you only need your site kept online, choose Hosting only for $20 a month: hosting, SSL, and uptime monitoring, with edits and updates billed at $75 an hour, in 30-minute blocks, when you need them. Or host it yourself and Woolph can hand over a simple workflow so you can manage it."),
     ("What is the difference between Hosting only and a Care plan?", "Hosting only keeps your site online and secure for $20 a month. A Care plan adds security and software updates, monthly content edits, form upkeep, and a monthly check-in on traffic and search."),
     ("How do payments work?", "Builds are 50% to start and 50% at launch. Care plans and add-ons are billed monthly, with no long-term contract. Pay for a Care plan a year in advance and get two months free."),
     ("Do I own my website?", "Yes. Your domain, your content, and your site belong to you. Sites are custom-coded, not locked inside a website-builder subscription."),
     ("How does online giving work for churches and ministries?", "Giving pages are connected to a secure payment provider so members and supporters can give once or set up recurring gifts from their phone. The payment provider's standard processing fees apply to each gift."),
+    ("How much do edits cost without a Care plan?", "Edits, updates, and fixes on sites without a Care plan are $75 an hour, billed in 30-minute blocks, and you approve the estimate before any work starts. Care plan clients get small monthly edits included."),
     ("What if I need something that isn't listed?", "Larger sites, booking systems, memberships, and custom features are quoted separately. Send an enquiry with what you need and you'll get a straight answer."),
 ]
 
@@ -80,6 +83,11 @@ def jsonld():
         "@type": "Offer", "name": "Hosting only", "priceCurrency": "USD", "url": f"{BASE}/pricing/",
         "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{HOSTING}.00", "priceCurrency": "USD", "unitCode": "MON"},
         "itemOffered": {"@type": "Service", "name": "Website hosting, SSL and uptime monitoring"},
+    })
+    offers.append({
+        "@type": "Offer", "name": "Website edits and updates (without a Care plan)", "priceCurrency": "USD", "url": f"{BASE}/pricing/",
+        "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{EDIT_RATE}.00", "priceCurrency": "USD", "unitCode": "HUR"},
+        "itemOffered": {"@type": "Service", "name": "Website edits and updates"},
     })
     for name, price, href, _ in ADDONS:
         offers.append({
@@ -227,9 +235,12 @@ def page():
         <div>
           <p class="wm-eyebrow">Hosting only · monthly</p>
           <h2>Just need it kept online?</h2>
-          <p class="wm-pricingNote">Fast hosting, SSL certificate and uptime monitoring for any Woolph site. Edits and updates are billed only when you need them.</p>
+          <p class="wm-pricingNote">Fast hosting, SSL certificate and uptime monitoring for any Woolph site. Edits and updates are billed only when you need them, at {money(EDIT_RATE)}/hour in {EDIT_BLOCK} blocks.</p>
         </div>
-        <p class="wm-hostingPrice"><span>{money(HOSTING)}</span>/mo</p>
+        <div class="wm-hostingRates">
+          <p class="wm-hostingPrice"><span>{money(HOSTING)}</span>/mo</p>
+          <p class="wm-hostingRate">Edits &amp; updates <strong>{money(EDIT_RATE)}/hr</strong></p>
+        </div>
       </div>
 
       <div class="wm-pricingAddons">

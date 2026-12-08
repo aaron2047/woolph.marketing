@@ -434,3 +434,7 @@ select.wm-fieldInput { appearance: auto; }
 .wm-hostingPrice { color: var(--muted); font-family: "Courier Prime", "Courier New", monospace; font-size: 13px; white-space: nowrap; }
 .wm-hostingPrice span { color: var(--ink); font-family: Arimo, Arial, sans-serif; font-size: clamp(40px, 4.2vw, 56px); font-weight: 700; letter-spacing: -0.07em; }
 @media (max-width: 640px) { .wm-pricingHosting { grid-template-columns: minmax(0, 1fr); } }
+.wm-hostingRates { display: grid; justify-items: end; gap: 6px; text-align: right; }
+.wm-hostingRate { color: var(--muted); font-size: 14px; }
+.wm-hostingRate strong { color: var(--ink); }
+@media (max-width: 640px) { .wm-hostingRates { justify-items: start; text-align: left; } }
