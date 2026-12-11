@@ -215,7 +215,7 @@ def page():
         <div>
           <p class="wm-eyebrow">Care plan · monthly</p>
           <h2>What every Care plan covers</h2>
-          <p class="wm-pricingNote">Pay a year in advance and get two months free.</p>
+          <p class="wm-pricingNote">Pay a year in advance and get two months free. <a href="/services/website-care-plans-philadelphia/">What a Care plan covers →</a></p>
         </div>
         <ul class="wm-serviceBullets">{care}</ul>
       </div>
@@ -270,7 +270,7 @@ def page():
 
     <footer class="wm-footer">
       <span>Woolph Marketing</span>
-      <span>Digital marketing for small businesses, churches &amp; ministries</span>
+      <span>Philadelphia websites for small businesses, churches &amp; ministries</span>
       <a href="#enquiry">Contact Woolph</a>
     </footer>
     <nav class="wm-footerNav" aria-label="Services">
