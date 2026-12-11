@@ -346,7 +346,7 @@ def about_page():
         <div class="wm-aboutBody">
           <p>Woolph Marketing is Aaron Williams, a Philadelphia-based web designer, developer and marketing operator. Woolph launched in 2020 with a simple premise: do the work that actually gets somewhere, and don't add layers that slow it down.</p>
           <p>Every project in the portfolio was planned, built, launched and marketed by one person, including a donor experience for Children of Paradise Inc. that lifted total donations 33%, and a brand site and merch shop for Philadelphia comedian Ms. Darkchild.</p>
-          <p>Today Woolph builds fixed-price websites for small businesses, churches and ministries in Philadelphia, South Jersey and beyond, and keeps them current on a monthly Care plan.</p>
+          <p>Today Woolph builds fixed-price websites for small businesses, churches and ministries in Philadelphia and South Jersey, and works with clients anywhere in the US, keeping every site current on a monthly Care plan.</p>
         </div>
         <div class="wm-svcActions">
           <a class="wm-primaryAction" href="#enquiry" data-start="Book a 20-minute call">Book a 20-minute call</a>
