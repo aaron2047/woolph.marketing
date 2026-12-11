@@ -544,3 +544,53 @@ body { font-family: var(--font-body); }
 .wm-tableFeatured th { box-shadow: inset 3px 0 0 var(--signal); padding-left: 14px; }
 .wm-tableNote { margin-top: 14px; color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 70ch; }
 .wm-tableNote a { color: var(--ink); text-underline-offset: 3px; }
+
+/* ==========================================================================
+   Case studies, About, Contact, Guides (tools/build_pages.py)
+   ========================================================================== */
+.wm-caseShot { box-shadow: 0 1px 0 var(--line), 0 24px 60px -30px rgba(37, 39, 37, 0.35); }
+.wm-caseShot .wm-heroImage { object-position: top center; }
+.wm-caseFacts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 26px; }
+.wm-caseFacts dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.wm-caseFacts dt { color: var(--signal); font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+.wm-caseFacts dd { margin: 8px 0 0; font-size: 15px; line-height: 1.5; }
+.wm-caseResult { margin-top: 0; }
+.wm-caseResult .wm-proofList { grid-template-columns: minmax(0, 1fr); }
+.wm-prose { display: grid; gap: 18px; max-width: 62ch; color: rgb(78, 81, 76); font-size: 17px; line-height: 1.7; }
+.wm-prosePull { font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 28px); line-height: 1.35; letter-spacing: -0.012em; color: var(--ink); }
+.wm-relatedKind { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; font-weight: 400; letter-spacing: 0; }
+.wm-workHub { border-top: 0; padding-top: clamp(48px, 6vw, 88px); }
+.wm-workHub h1 { max-width: 14ch; margin: 0; font-size: clamp(40px, 4.8vw, 66px); line-height: 1.04; }
+.wm-projectRow h2.wm-projectName { font-family: var(--font-body); font-weight: 600; letter-spacing: -0.012em; font-size: clamp(18px, 2vw, 24px); }
+.wm-aboutPage { border-top: 0; padding-top: clamp(48px, 6vw, 88px); }
+.wm-aboutPage h1 { max-width: 15ch; margin: 0; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.04; }
+.wm-aboutPage .wm-svcActions { margin-top: 32px; }
+.wm-contactList { display: grid; gap: 16px; }
+.wm-contactList dt { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+.wm-contactList dd { margin: 4px 0 0; font-size: 17px; line-height: 1.45; }
+.wm-contactList a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--line); }
+.wm-contactList a:hover { color: var(--signal); }
+.wm-guide { max-width: 860px; padding-block: clamp(48px, 6vw, 88px); }
+.wm-guideHead h1 { max-width: 18ch; margin: 0; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.06; }
+.wm-guideHead .wm-heroDescription { max-width: 46rem; }
+.wm-guideHead strong { color: var(--ink); }
+.wm-guideByline { margin-top: 20px; color: var(--muted); font-size: 14px; }
+.wm-guideByline a { color: var(--ink); text-underline-offset: 3px; }
+.wm-guideSection { border-top: 1px solid var(--line); margin-top: clamp(40px, 5vw, 64px); padding-top: clamp(28px, 3vw, 40px); }
+.wm-guideSection h2 { margin: 0 0 16px; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; }
+.wm-guideSection > p { max-width: 64ch; margin-top: 14px; color: rgb(78, 81, 76); font-size: 17px; line-height: 1.7; }
+.wm-guideSection .wm-tableWrap { margin-top: 20px; }
+.wm-guideList { display: grid; gap: 12px; max-width: 64ch; padding-left: 1.2em; color: rgb(78, 81, 76); font-size: 17px; line-height: 1.65; }
+ul.wm-guideList { list-style: disc; } ol.wm-guideList { list-style: decimal; }
+.wm-guideList strong { color: var(--ink); }
+.wm-guideList li::marker { color: var(--signal); }
+.wm-guideSection.wm-svcFaq { border-top: 1px solid var(--line); }
+.wm-guideSources { display: grid; gap: 8px; padding-left: 1.2em; list-style: disc; font-size: 15px; }
+.wm-guideSources a { color: var(--ink); text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .wm-caseFacts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .wm-caseFacts dl { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .wm-prose, .wm-guideSection > p, .wm-guideList { font-size: 16px; }
+}

@@ -187,8 +187,8 @@ def page():
         <a href="/#services">Websites</a>
         <a href="/#growth" class="wm-navSecondary">Add-ons</a>
         <a href="/pricing/" aria-current="page">Pricing</a>
-        <a href="/#work">Work</a>
-        <a href="/#about" class="wm-navSecondary">About</a>
+        <a href="/work/">Work</a>
+        <a href="/about/" class="wm-navSecondary">About</a>
         <a href="tel:+12159893221" class="wm-navPhone">(215) 989-3221</a>
         <a href="#enquiry" class="wm-navCta" data-start="Book a 20-minute call">Book a call</a>
       </nav>
@@ -277,7 +277,11 @@ def page():
 {footer_links}
       <a href="/pricing/">Pricing</a>
     </nav>
-    <nav class="wm-footerNav wm-footerNavPlain" aria-label="Contact">
+    <nav class="wm-footerNav wm-footerNavPlain" aria-label="Company">
+      <a href="/about/">About</a>
+      <a href="/work/">Work</a>
+      <a href="/guides/website-cost-philadelphia/">Website cost guide</a>
+      <a href="/contact/">Contact</a>
       <a href="tel:+12159893221">(215) 989-3221</a>
       <a href="mailto:woolphllc@gmail.com">woolphllc@gmail.com</a>
       <span>&copy; 2026 Woolph LLC · Philadelphia, PA</span>
