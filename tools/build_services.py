@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from services_content import SERVICES, AUDIENCE_LABELS  # noqa: E402
 
 BASE = "https://woolph.marketing"
-CSS_V = "20261211d"
-JS_V = "20261211d"
+CSS_V = "20261211e"
+JS_V = "20261211e"
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 
 e = lambda t: html.escape(t, quote=True)
@@ -259,6 +259,7 @@ def page(s):
 
     <header class="wm-header">
       <a class="wm-wordmark" href="/" aria-label="Woolph Marketing home">
+        <svg class="wm-wordmarkMark" viewBox="0 0 55 33" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0h14.6l10.9 20.6L20.4 32.8h-1.9z"/><path d="M15.4 0h23.2L27 21.6z"/><path d="M39.4 0h15.6L36.3 32.8h-1.9l-5-12.2z"/></svg>
         <span class="wm-wordmarkName">woolph</span>
         <span class="wm-wordmarkRule" aria-hidden="true"></span>
         <span class="wm-wordmarkLabel">marketing</span>

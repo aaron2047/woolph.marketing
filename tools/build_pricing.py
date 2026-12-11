@@ -179,6 +179,7 @@ def page():
 
     <header class="wm-header">
       <a class="wm-wordmark" href="/" aria-label="Woolph Marketing home">
+        <svg class="wm-wordmarkMark" viewBox="0 0 55 33" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0h14.6l10.9 20.6L20.4 32.8h-1.9z"/><path d="M15.4 0h23.2L27 21.6z"/><path d="M39.4 0h15.6L36.3 32.8h-1.9l-5-12.2z"/></svg>
         <span class="wm-wordmarkName">woolph</span>
         <span class="wm-wordmarkRule" aria-hidden="true"></span>
         <span class="wm-wordmarkLabel">marketing</span>
