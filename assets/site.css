@@ -594,3 +594,19 @@ ul.wm-guideList { list-style: disc; } ol.wm-guideList { list-style: decimal; }
   .wm-caseFacts dl { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .wm-prose, .wm-guideSection > p, .wm-guideList { font-size: 16px; }
 }
+
+/* ---- Logo mark (Dec 2026) ---- */
+.wm-wordmark { align-items: center; }
+.wm-wordmarkMark { width: 34px; height: auto; flex: none; display: block; margin-right: 2px; transform: translateY(1px); }
+@media (max-width: 760px) { .wm-wordmarkMark { width: 30px; } }
+@media (max-width: 480px) {
+  .wm-wordmark { gap: 6px; }
+  .wm-wordmarkMark { width: 24px; margin-right: 0; }
+  .wm-wordmarkName { font-size: 22px; }
+}
+.wm-header { gap: 12px; }
+@media (max-width: 380px) {
+  .wm-navigation { gap: 12px; }
+  .wm-navigation a:not(.wm-navCta) { min-width: 0; }
+  .wm-wordmarkName { font-size: 20px; }
+}
