@@ -170,7 +170,7 @@ def page():
   </script>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,401,500,700&f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,401,500,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css?v={CSS_V}" />
 </head>
 <body>
