@@ -6,6 +6,13 @@
    the /services/ and /work/ pages and is intentionally left alone.
    ========================================================================== */
 
+/* ---- Switzer, self-hosted (ITF Free Font License) ---- */
+@font-face { font-family: "Switzer"; font-style: normal; font-weight: 300; font-display: swap; src: url("/assets/fonts/switzer-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Switzer"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/switzer-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Switzer"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/switzer-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Switzer"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/switzer-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Switzer"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/switzer-latin-700-normal.woff2") format("woff2"); }
+
 /* ---- Minimal reset (the original relied on Tailwind's preflight) ---- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
 html { line-height: 1.5; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -26,9 +33,9 @@ ul { list-style: none; }
   --primary: #b3432d;
   --border: #d8d5cc;
   --muted-foreground: #656861;
-  --font-body: "Switzer", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Switzer", Arial, sans-serif;
   --font-display: "Zodiak", "Iowan Old Style", Georgia, serif;
-  --font-label: "Switzer", "Helvetica Neue", Arial, sans-serif;
+  --font-label: "Switzer", Arial, sans-serif;
 }
 
 /* ---- Scroll reveal (driven by assets/site.js) ---- */
