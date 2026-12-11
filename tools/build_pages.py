@@ -81,7 +81,7 @@ def header(current=None):
     return f"""
     <header class="wm-header">
       <a class="wm-wordmark" href="/" aria-label="Woolph Marketing home">
-        <svg class="wm-wordmarkMark" viewBox="0 0 55 33" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0h14.6l10.9 20.6L20.4 32.8h-1.9z"/><path d="M15.4 0h23.2L27 21.6z"/><path d="M39.4 0h15.6L36.3 32.8h-1.9l-5-12.2z"/></svg>
+        <svg class="wm-wordmarkMark" viewBox="73.1 134.2 46.8 30.6" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-linejoin="miter"><path d="M88.162 134.827l8.377 19.315 8.357-19.268z" stroke-width=".833"/><path d="M73.554 134.664h12.171l9.525 21.97-4.513 7.816z" stroke-width=".511"/><path d="M119.435 134.664h-12.171l-9.525 21.97 4.513 7.816z" stroke-width=".511"/></svg>
         <span class="wm-wordmarkName">woolph</span>
         <span class="wm-wordmarkRule" aria-hidden="true"></span>
         <span class="wm-wordmarkLabel">marketing</span>
