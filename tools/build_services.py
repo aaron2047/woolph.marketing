@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from services_content import SERVICES, AUDIENCE_LABELS  # noqa: E402
 
 BASE = "https://woolph.marketing"
-CSS_V = "20261211f"
-JS_V = "20261211f"
+CSS_V = "20261211g"
+JS_V = "20261211g"
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 
 e = lambda t: html.escape(t, quote=True)
@@ -103,6 +103,7 @@ def extra_section(s):
       </div>
       <div>
 {table(rows, ("Option", "Cost", "Design", "Weekly updates made by", "Online giving"), note)}
+        <p><a class="wm-serviceMore" href="/guides/church-website-checklist/">The 27-point church website and giving checklist →</a></p>
       </div>
     </section>
 """
@@ -365,6 +366,7 @@ def page(s):
       <a href="/about/">About</a>
       <a href="/work/">Work</a>
       <a href="/guides/website-cost-philadelphia/">Website cost guide</a>
+      <a href="/guides/church-website-checklist/">Church website checklist</a>
       <a href="/contact/">Contact</a>
       <a href="tel:+12159893221">(215) 989-3221</a>
       <a href="mailto:woolphllc@gmail.com">woolphllc@gmail.com</a>

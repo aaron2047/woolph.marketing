@@ -282,6 +282,7 @@ def page():
       <a href="/about/">About</a>
       <a href="/work/">Work</a>
       <a href="/guides/website-cost-philadelphia/">Website cost guide</a>
+      <a href="/guides/church-website-checklist/">Church website checklist</a>
       <a href="/contact/">Contact</a>
       <a href="tel:+12159893221">(215) 989-3221</a>
       <a href="mailto:woolphllc@gmail.com">woolphllc@gmail.com</a>
