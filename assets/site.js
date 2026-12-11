@@ -72,6 +72,14 @@
     });
   });
 
+  /* "Book a call" buttons preselect how the visitor wants to start */
+  document.querySelectorAll('[data-start]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var sel = document.getElementById('enquiry-start');
+      if (sel) sel.value = a.getAttribute('data-start');
+    });
+  });
+
   /* ── Enquiry form → Formspree ────────────────────────────────────────────
      Same endpoint and field names as the previous site (name, email,
      company, message), so notification emails keep their format. */

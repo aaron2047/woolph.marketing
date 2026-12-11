@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from services_content import SERVICES, AUDIENCE_LABELS  # noqa: E402
 
 BASE = "https://woolph.marketing"
-CSS_V = "20261207h"
-JS_V = "20261207f"
+CSS_V = "20261211a"
+JS_V = "20261211a"
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 
 e = lambda t: html.escape(t, quote=True)
@@ -167,9 +167,9 @@ def page(s):
 {jsonld(s)}
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400..700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,401,500,700&f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css?v={CSS_V}" />
 </head>
 <body>
@@ -183,11 +183,13 @@ def page(s):
         <span class="wm-wordmarkLabel">marketing</span>
       </a>
       <nav class="wm-navigation" aria-label="Main navigation">
-        <a href="/#services">Services</a>
+        <a href="/#services">Websites</a>
+        <a href="/#growth" class="wm-navSecondary">Add-ons</a>
         <a href="/pricing/">Pricing</a>
         <a href="/#work">Work</a>
-        <a href="/#about">About</a>
-        <a href="#enquiry">Contact</a>
+        <a href="/#about" class="wm-navSecondary">About</a>
+        <a href="tel:+12159893221" class="wm-navPhone">(215) 989-3221</a>
+        <a href="#enquiry" class="wm-navCta" data-start="Book a 20-minute call">Book a call</a>
       </nav>
     </header>
 
@@ -262,7 +264,7 @@ def page(s):
     <section class="wm-engagement wm-svcContact" id="engagement" aria-labelledby="contact-title">
       <div class="wm-engagementHeading">
         <p class="wm-eyebrow">Start a conversation</p>
-        <h2 id="contact-title">Tell Woolph what you need.</h2>
+        <h2 id="contact-title">Book a 20-minute call.</h2>
         <p class="wm-svcContactNote">You'll work with Aaron Williams directly: the person who plans the strategy also builds it, with no handoffs. Expect a reply within two business days.</p>
       </div>
 {enquiry_form(s['name'])}
