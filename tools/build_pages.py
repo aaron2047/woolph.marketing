@@ -12,7 +12,9 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from build_services import BASE, CSS_V, JS_V, enquiry_form  # noqa: E402
 from services_content import SERVICES  # noqa: E402
-from pages_content import CASE_STUDIES, GUIDE_SOURCES  # noqa: E402
+from pages_content import CASE_STUDIES as ALL_CASE_STUDIES, GUIDE_SOURCES  # noqa: E402
+
+CASE_STUDIES = [c for c in ALL_CASE_STUDIES if c.get("live")]
 
 e = lambda t: html.escape(t, quote=True)
 FONTS = """  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
@@ -198,8 +200,7 @@ def case_page(c, idx):
         f'          <article class="wm-serviceRow"><span class="wm-serviceNumber">{i:02d}</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></article>'
         for i, (t, d) in enumerate(c["built"], 1)
     )
-    others = [x for x in CASE_STUDIES if x["slug"] != c["slug"]][:3] if idx == 0 else \
-        [CASE_STUDIES[(idx + k) % len(CASE_STUDIES)] for k in (1, 2, 3)]
+    others = [x for x in CASE_STUDIES if x["slug"] != c["slug"]][:3]
     more = "\n".join(
         f'        <a class="wm-svcRelated" href="/work/{o["slug"]}/"><span class="wm-serviceNumber">{CASE_STUDIES.index(o) + 1:02d}</span>'
         f'<span>{e(o["short"])} <small class="wm-relatedKind">{e(o["kind"])}</small></span><span aria-hidden="true">→</span></a>'
@@ -288,13 +289,13 @@ def work_hub():
           </a>
           <div class="wm-projectContext"><p class="wm-projectContextLabel">{e(c['result'][0] + ' ' + c['result'][1]) if c['result'] else e(c['place'])}</p><p>{e(c['h1'])}</p></div>
         </article>""" for c in CASE_STUDIES)
-    return (head("Case Studies: Philadelphia Website Projects | Woolph", "Website case studies from Woolph Marketing: churches and youth organizations, salons, speakers, creatives and training programs, each designed and built by Aaron Williams.", path, graph)
+    return (head("Case Studies: Philadelphia Website Projects | Woolph", "Website case studies from Woolph Marketing: live client sites designed, built and looked after by Aaron Williams in Philadelphia.", path, graph)
             + header("work") + breadcrumb(crumbs) + f"""
     <section class="wm-work wm-workHub" aria-labelledby="work-title">
       <header class="wm-workIntro">
         <div>
           <p class="wm-eyebrow">Case studies</p>
-          <h1 id="work-title">Seven websites, each built for a different visitor.</h1>
+          <h1 id="work-title">Selected work, live and in use.</h1>
         </div>
         <p>Every project here was planned, designed and built by Aaron Williams. Each case study covers the brief, what was built, and what it means for a site like yours.</p>
       </header>
@@ -342,7 +343,7 @@ def about_page():
         <h1 id="about-title">The person who builds your site is the person who looks after it.</h1>
         <div class="wm-aboutBody">
           <p>Woolph Marketing is Aaron Williams, a Philadelphia-based web designer, developer and marketing operator. Woolph launched in 2020 with a simple premise: do the work that actually gets somewhere, and don't add layers that slow it down.</p>
-          <p>Every project in the portfolio was planned, built, launched and marketed by one person: a donor experience for Children of Paradise Inc. that lifted total donations 33%, a booking-first site for Talon Nail Bar in Queen Village, a brand site and merch shop for comedian Ms. Darkchild, and a training and placement platform for BullForce PowerWash.</p>
+          <p>Every project in the portfolio was planned, built, launched and marketed by one person, including a donor experience for Children of Paradise Inc. that lifted total donations 33%, and a brand site and merch shop for Philadelphia comedian Ms. Darkchild.</p>
           <p>Today Woolph builds fixed-price websites for small businesses, churches and ministries in Philadelphia, South Jersey and beyond, and keeps them current on a monthly Care plan.</p>
         </div>
         <div class="wm-svcActions">
@@ -364,7 +365,7 @@ def about_page():
       <dl class="wm-proofList">
         <div class="wm-proofItem wm-proofLead"><dt>Total donations for Children of Paradise after their website rebuild</dt><dd>+33%</dd><a class="wm-proofLink" href="/work/children-of-paradise/">Read the case study <span aria-hidden="true">→</span></a></div>
         <div class="wm-proofItem"><dt>Building websites in Philadelphia since</dt><dd>2020</dd></div>
-        <div class="wm-proofItem"><dt>Case studies, each designed and built in-house</dt><dd>7</dd></div>
+        <div class="wm-proofItem"><dt>Fixed price for a five-page website, published up front</dt><dd>$750</dd></div>
         <div class="wm-proofItem"><dt>Point of contact, from first call to every monthly update</dt><dd>1</dd></div>
       </dl>
     </section>

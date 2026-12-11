@@ -1,5 +1,8 @@
 """Content for /work/<slug>/ case studies, /about/, /contact/ and /guides/. Edit here, then run tools/build_pages.py.
 
+Only case studies with "live": True are published (finished sites on their own
+domains). Flip a project to True once its site is complete and off the preview address.
+
 Case studies describe what was built, from the live or preview sites. Only state a
 result (a number, an award) when the client has published it or Aaron has confirmed it.
 """
@@ -7,6 +10,7 @@ result (a number, an award) when the client has published it or Aaron has confir
 CASE_STUDIES = [
     {
         "slug": "children-of-paradise",
+        "live": True,
         "name": "Children of Paradise Inc.",
         "short": "Children of Paradise",
         "kind": "Youth organization",
@@ -34,6 +38,7 @@ CASE_STUDIES = [
     },
     {
         "slug": "talon-nail-bar",
+        "live": False,
         "name": "Talon Nail Bar",
         "short": "Talon Nail Bar",
         "kind": "Appointment-only nail studio",
@@ -63,6 +68,7 @@ CASE_STUDIES = [
     },
     {
         "slug": "ms-darkchild",
+        "live": True,
         "name": "Ms. Darkchild",
         "short": "Ms. Darkchild",
         "kind": "Comedian, host & producer",
@@ -92,6 +98,7 @@ CASE_STUDIES = [
     },
     {
         "slug": "bmoore-visional",
+        "live": False,
         "name": "Bmoore Visional Production",
         "short": "Bmoore Visional",
         "kind": "Film & media production",
@@ -121,6 +128,7 @@ CASE_STUDIES = [
     },
     {
         "slug": "dr-tanya-jones",
+        "live": False,
         "name": "Dr. Tanya O. Jones",
         "short": "Dr. Tanya O. Jones",
         "kind": "Leadership strategist & speaker",
@@ -150,6 +158,7 @@ CASE_STUDIES = [
     },
     {
         "slug": "debbies-fashions",
+        "live": False,
         "name": "Debbie's Fashions",
         "short": "Debbie's Fashions",
         "kind": "Personal stylist & fashion consultant",
@@ -179,6 +188,7 @@ CASE_STUDIES = [
     },
     {
         "slug": "bullforce-powerwash",
+        "live": False,
         "name": "BullForce PowerWash",
         "short": "BullForce PowerWash",
         "kind": "Workforce training & placement",
