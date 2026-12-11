@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from services_content import SERVICES, AUDIENCE_LABELS  # noqa: E402
 
 BASE = "https://woolph.marketing"
-CSS_V = "20261211b"
-JS_V = "20261211b"
+CSS_V = "20261211c"
+JS_V = "20261211c"
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 
 e = lambda t: html.escape(t, quote=True)
@@ -46,6 +46,87 @@ def hero_figure(s):
       </figure>"""
 
 
+def hero_aside(s):
+    a = s.get("hero_aside")
+    if not a:
+        return ""
+    points = "".join(f"<li>{e(p)}</li>" for p in a["points"])
+    href, label = a["link"]
+    return f"""      <aside class="wm-svcAside" aria-label="{e(a['name'])} at a glance">
+        <p class="wm-eyebrow">{e(a['label'])}</p>
+        <p class="wm-asideName">{e(a['name'])}</p>
+        <p class="wm-asidePrice"><span>{e(a['price'])}</span> {e(a['price_note'])}</p>
+        <p class="wm-asideCare">{e(a['care'])}</p>
+        <ul class="wm-serviceBullets">{points}</ul>
+        <a class="wm-serviceMore" href="{e(href)}">{e(label)} →</a>
+      </aside>"""
+
+
+def table(rows, head, caption=None):
+    th = "".join(f'<th scope="col">{e(h)}</th>' for h in head)
+    body = "\n".join(
+        "          <tr" + (' class="wm-tableFeatured"' if r[0].startswith("*") else "") + ">"
+        + f'<th scope="row">{e(r[0].lstrip("*"))}</th>' + "".join(f"<td>{e(c)}</td>" for c in r[1:]) + "</tr>"
+        for r in rows
+    )
+    cap = f"\n        <p class=\"wm-tableNote\">{caption}</p>" if caption else ""
+    return f"""        <div class="wm-tableWrap">
+        <table class="wm-table">
+          <thead><tr>{th}</tr></thead>
+          <tbody>
+{body}
+          </tbody>
+        </table>
+        </div>{cap}"""
+
+
+def extra_section(s):
+    kind = s.get("extra")
+    if kind == "church_compare":
+        rows = [
+            ("*Woolph Storefront & Giving + Care", "$1,250 once, then $99/mo", "Custom for your church", "Woolph, included in Care", "Built in; your provider's card fees apply"),
+            ("Woolph Business + Care", "$750 once, then $59/mo", "Custom for your church", "Woolph, included in Care", "Links to your current giving provider"),
+            ("Tithely Sites", "$19/mo", "Template you customize", "Your staff or volunteers", "Tithely Giving, 2.9% + 30¢ per card gift"),
+            ("Nucleus", "$49/mo", "Template you customize", "Your staff or volunteers", "Separate giving tool"),
+            ("Clover Sites", "$500 setup, then $29/mo", "Template you customize", "Your staff or volunteers", "Separate giving tool"),
+        ]
+        note = ('Platform prices as published in December 2026: '
+                '<a href="https://www.b12.io/resource-center/website-design/best-church-website-builders/" target="_blank" rel="noopener">Tithely Sites</a>, '
+                '<a href="https://nucleus.church/web" target="_blank" rel="noopener">Nucleus</a>, '
+                '<a href="https://www.capterra.co.uk/software/186916/clover-sites" target="_blank" rel="noopener">Clover Sites</a>. '
+                'Check each platform for current pricing.')
+        return f"""
+    <section class="wm-svcSection" aria-labelledby="compare-title">
+      <div class="wm-svcSectionHead">
+        <p class="wm-eyebrow">How it compares</p>
+        <h2 id="compare-title">A custom site and a real person, for about the price of a builder.</h2>
+      </div>
+      <div>
+{table(rows, ("Option", "Cost", "Design", "Weekly updates made by", "Online giving"), note)}
+      </div>
+    </section>
+"""
+    if kind == "care_plans":
+        rows = [
+            ("Launch Care", "$39", "$390", "One-page sites and lead magnets"),
+            ("*Business Care", "$59", "$590", "Websites up to five pages"),
+            ("Storefront & Giving Care", "$99", "$990", "Online stores and giving sites, including checkout and gift notifications"),
+            ("Hosting only", "$20", "—", "Kept online and secure; edits at $75/hr in 30-minute blocks"),
+        ]
+        return f"""
+    <section class="wm-svcSection" id="plans" aria-labelledby="plans-title">
+      <div class="wm-svcSectionHead">
+        <p class="wm-eyebrow">Plans</p>
+        <h2 id="plans-title">One Care plan for each size of site.</h2>
+      </div>
+      <div>
+{table(rows, ("Plan", "Monthly", "Paid yearly (2 months free)", "Looks after"), 'No long-term contract on any plan. Build prices are on the <a href="/pricing/">pricing page</a>.')}
+      </div>
+    </section>
+"""
+    return ""
+
+
 def jsonld(s):
     url = f"{BASE}/services/{s['slug']}/"
     graph = [
@@ -67,7 +148,7 @@ def jsonld(s):
             "hasOfferCatalog": {
                 "@type": "OfferCatalog",
                 "name": s["name"],
-                "itemListElement": [
+                "itemListElement": s.get("offers") or [
                     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": h}} for h, _ in s["included"]
                 ],
             },
@@ -99,7 +180,7 @@ def page(s):
     )
     audience = "\n".join(
         f'        <article><p class="wm-optionLabel">{e(label)}</p><p>{e(text)}</p></article>'
-        for label, text in zip(AUDIENCE_LABELS, s["audience"])
+        for label, text in zip(s.get("audience_labels", AUDIENCE_LABELS), s["audience"])
     )
     process = "\n".join(
         f'        <li><span class="wm-serviceNumber">{i:02d}</span><h3>{e(h)}</h3><p>{e(p)}</p></li>'
@@ -203,18 +284,18 @@ def page(s):
         <h1 id="svc-title">{e(s['h1'])}</h1>
         <p class="wm-heroDescription">{e(s['lead'])}</p>
         <div class="wm-svcActions">
-          <a class="wm-primaryAction" href="#enquiry">Talk about {e(s['short'].lower())}</a>
+          <a class="wm-primaryAction" href="#enquiry" data-start="Book a 20-minute call">{e(s.get('cta') or 'Talk about ' + s['short'].lower())}</a>
           <a class="wm-svcSecondary" href="/#work">See the work</a>
         </div>
       </div>
-{hero_figure(s)}
+{hero_figure(s) or hero_aside(s)}
     </section>
 
     <section class="wm-services wm-svcIncluded" aria-labelledby="included-title">
       <div class="wm-sectionIntro">
         <p class="wm-eyebrow">What's included</p>
-        <h2 id="included-title">What {e(s['short'].lower())} covers</h2>
-        <p>Available on its own or as part of a bundled monthly retainer, scoped to what your organization needs.</p>
+        <h2 id="included-title">{e(s.get('included_title') or 'What ' + s['short'].lower() + ' covers')}</h2>
+        <p>{e(s.get('included_note', 'Available on its own or as part of a bundled monthly retainer, scoped to what your organization needs.'))}</p>
       </div>
       <div class="wm-serviceList">
 {included}
@@ -224,13 +305,13 @@ def page(s):
     <section class="wm-svcSection" aria-labelledby="audience-title">
       <div class="wm-svcSectionHead">
         <p class="wm-eyebrow">Who it's for</p>
-        <h2 id="audience-title">Built for small businesses, churches &amp; ministries</h2>
+        <h2 id="audience-title">{e(s.get('audience_title', 'Built for small businesses, churches & ministries'))}</h2>
       </div>
       <div class="wm-svcAudience">
 {audience}
       </div>
     </section>
-{proof}
+{extra_section(s)}{proof}
     <section class="wm-svcSection" aria-labelledby="process-title">
       <div class="wm-svcSectionHead">
         <p class="wm-eyebrow">How it works</p>
@@ -272,8 +353,8 @@ def page(s):
 
     <footer class="wm-footer">
       <span>Woolph Marketing</span>
-      <span>Digital marketing for small businesses, churches &amp; ministries</span>
-      <a href="#enquiry">Contact Woolph</a>
+      <span>Philadelphia websites for small businesses, churches &amp; ministries</span>
+      <a href="#enquiry">Book a 20-minute call</a>
     </footer>
     <nav class="wm-footerNav" aria-label="Services">
 {footer_links}
