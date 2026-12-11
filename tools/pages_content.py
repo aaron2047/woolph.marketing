@@ -256,3 +256,11 @@ GUIDE_SOURCES = [
     ("Nucleus church websites", "https://nucleus.church/web"),
     ("Clover Sites (Capterra)", "https://www.capterra.co.uk/software/186916/clover-sites"),
 ]
+
+CHURCH_GUIDE_SOURCES = [
+    ("Church switchers identify factors behind their decision (Lifeway Research, 2023)", "https://news.lifeway.com/2023/11/09/church-switchers-identify-factors-behind-their-decision-expect-a-lot-from-new-congregation/"),
+    ("What the 2026 Annual Church Giving Report tells us (Ministry Brands)", "https://www.ministrybrands.com/blog/what-the-2026-annual-church-giving-report-tells-us-about-generosity-today"),
+    ("Fee discount for nonprofit organizations (Stripe)", "https://support.stripe.com/questions/fee-discount-for-nonprofit-organizations"),
+    ("Best church website builders (B12)", "https://www.b12.io/resource-center/website-design/best-church-website-builders/"),
+    ("Web Content Accessibility Guidelines (WCAG) 2.2 overview (W3C)", "https://www.w3.org/WAI/standards-guidelines/wcag/"),
+]

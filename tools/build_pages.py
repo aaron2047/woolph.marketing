@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from build_services import BASE, CSS_V, JS_V, enquiry_form  # noqa: E402
 from services_content import SERVICES  # noqa: E402
-from pages_content import CASE_STUDIES as ALL_CASE_STUDIES, GUIDE_SOURCES  # noqa: E402
+from pages_content import CHURCH_GUIDE_SOURCES, CASE_STUDIES as ALL_CASE_STUDIES, GUIDE_SOURCES  # noqa: E402
 
 CASE_STUDIES = [c for c in ALL_CASE_STUDIES if c.get("live")]
 
@@ -141,6 +141,7 @@ def footer():
       <a href="/about/">About</a>
       <a href="/work/">Work</a>
       <a href="/guides/website-cost-philadelphia/">Website cost guide</a>
+      <a href="/guides/church-website-checklist/">Church website checklist</a>
       <a href="/contact/">Contact</a>
       <a href="tel:+12159893221">(215) 989-3221</a>
       <a href="mailto:woolphllc@gmail.com">woolphllc@gmail.com</a>
@@ -517,7 +518,7 @@ def guide_page():
         <h2 id="g-church">What a church website costs</h2>
         <p>Churches usually compare a custom site with do-it-yourself church platforms. Tithely Sites starts at $19 a month, with card fees of 2.9% + 30¢ on each online gift; Nucleus is $49 a month; Clover Sites charges $500 to set up and $29 a month. On those platforms, staff or volunteers make the weekly updates.</p>
         <p>A custom church site from Woolph with online giving is $1,250 to build and $99 a month, with sermons, events and service-time updates made for you.</p>
-        <p><a class="wm-serviceMore" href="/services/church-websites-philadelphia/">Church websites at Woolph →</a></p>
+        <p><a class="wm-serviceMore" href="/services/church-websites-philadelphia/">Church websites at Woolph →</a> &nbsp; <a class="wm-serviceMore" href="/guides/church-website-checklist/">Church website checklist →</a></p>
       </section>
 
       <section class="wm-guideSection" aria-labelledby="g-ask">
@@ -547,6 +548,132 @@ def guide_page():
 """ + contact_section("Website cost guide", heading="Get a fixed price for your site.") + footer())
 
 
+# ---------------------------------------------------------------- church checklist guide
+CHURCH_PATH = "/guides/church-website-checklist/"
+
+CHURCH_CHECKLIST = [
+    ("g-visit", "First-time visitors", "A guest decides whether to come on Sunday from your homepage, usually on a phone. They need the basics in seconds.", [
+        ("Service times and address on the homepage", "In plain text near the top, not only in an image or a PDF, so phones, Google and AI assistants can all read them."),
+        ("A plan-your-visit page", "Where to park, which door to use, how long the service lasts, what people wear and what happens with children."),
+        ("Tap-to-call and tap-for-directions", "The phone number and address are links that open the dialer and the map app."),
+        ("Real photos of your people and building", "Guests want to see who they'll meet. Stock photos make every church look the same."),
+        ("What you believe, in a few sentences", "A short beliefs or about page, with your denomination or affiliation if you have one."),
+        ("Who leads the church", "Your pastor and leaders with photos and a line about each. People visit people."),
+    ]),
+    ("g-giving", "Online giving", "Giving should take less than a minute from any page. These are the checks that matter most.", [
+        ("A Give button in the header of every page", "Not buried in a menu or the footer."),
+        ("Three taps or fewer to finish a gift", "Amount, fund, pay. Test it on your own phone before Sunday."),
+        ("Apple Pay and Google Pay", "Wallet payments skip typing a card number, which is where many phone gifts are abandoned."),
+        ("Recurring giving", "Weekly or monthly gifts, set up once, steady giving through summer and bad-weather Sundays."),
+        ("Funds to choose from", "Tithes and offerings, missions, building fund and special appeals, so every gift lands in the right place."),
+        ("An option to cover the processing fee", "Many givers will add the card fee so the church receives the full amount."),
+        ("Automatic receipts and year-end statements", "Givers need them for taxes; your treasurer shouldn't have to make them by hand."),
+        ("Your church's processing rate checked", "Some payment providers offer discounted rates to registered nonprofits that mainly receive tax-deductible donations. Ask yours."),
+        ("Giving on your own website address", "A giving page on your domain looks trustworthy and keeps people on your site, rather than sending them to an unfamiliar platform."),
+    ]),
+    ("g-current", "Keeping it current", "An out-of-date site tells visitors the church isn't active, even when it is.", [
+        ("This week's sermon posted", "A sermon library by series and speaker, linked to YouTube, Facebook Live or your podcast."),
+        ("Events that haven't already happened", "Remove past events every week, and keep holiday service times up a few weeks ahead."),
+        ("One named person responsible for updates", "A staff member, a volunteer or your web provider, with a weekly routine, not \"whoever has time\"."),
+        ("Forms that reach a real inbox", "Prayer requests, connection cards, volunteer sign-ups and membership classes, each sent to the person who responds."),
+    ]),
+    ("g-found", "Getting found in search and AI answers", "People search for \"church near me\" and ask AI assistants for recommendations. Both read the same signals.", [
+        ("A complete Google Business Profile", "Category set to church, service times as hours, photos, and the same name, address and phone as your website."),
+        ("Structured data for your church", "Markup that tells search engines your name, address, service times and events in a format they read directly."),
+        ("A page for each ministry", "Youth, children, recovery, food pantry, small groups. Each one is something a person might search for."),
+        ("Fast pages and a sitemap", "A site that loads in a couple of seconds on a phone, with a sitemap submitted to Google Search Console and Bing."),
+    ]),
+    ("g-access", "Accessibility and trust", "Everyone in your community should be able to use the site, and feel safe doing it.", [
+        ("Readable text and strong contrast", "Large enough to read without zooming, dark text on a light background, following the W3C's WCAG guidelines."),
+        ("Descriptions on images and captions on videos", "For visitors who use screen readers or watch with the sound off."),
+        ("A secure site (https) and a privacy policy", "Especially on giving and prayer request pages."),
+        ("A child safety statement", "If you run children's or youth ministry, say how children are kept safe."),
+    ]),
+]
+
+CHURCH_FAQ = [
+    ("What should a church website include?", "At minimum: service times and address on the homepage, a plan-your-visit page, what you believe, who leads the church, sermons, upcoming events, online giving and a way to contact you. Each ministry that people might search for deserves its own page."),
+    ("Do church websites still matter if we're on Facebook?", "Yes. Lifeway Research found that 37% of Protestant churchgoers who switched churches relied on church websites while looking for a new one. A website is also what Google and AI assistants read when someone searches for a church nearby."),
+    ("How should a church set up online giving?", "Put a Give button on every page, keep a gift to three taps or fewer, offer Apple Pay, Google Pay and recurring gifts, let givers choose a fund, and send receipts and year-end statements automatically."),
+    ("How much does online giving cost a church?", "Card processing fees typically run around 2.9% plus 30 cents per gift on church platforms such as Tithely. Some payment providers offer lower rates to registered nonprofits that mainly receive tax-deductible donations, and many churches let givers choose to cover the fee."),
+    ("How often should a church website be updated?", "Every week: this week's sermon, upcoming events and any change to service times. Past events and old announcements should come down as soon as they've happened."),
+]
+
+
+def church_guide_page():
+    path = CHURCH_PATH
+    title = "Church Website & Online Giving Checklist (2026)"
+    desc = "A 27-point checklist for church websites in 2026: first-time visitors, online giving, weekly updates, search and AI visibility, and accessibility."
+    crumbs_ld = [("Home", "/"), ("Church website checklist", None)]
+    count = sum(len(items) for *_, items in CHURCH_CHECKLIST)
+    assert count == 27, count
+    graph = [
+        {"@type": "Article", "@id": BASE + path + "#article", "headline": title, "description": desc,
+         "datePublished": UPDATED, "dateModified": UPDATED, "mainEntityOfPage": BASE + path,
+         "author": {"@id": f"{BASE}/#aaron-williams"}, "publisher": {"@id": f"{BASE}/#business"},
+         "image": f"{BASE}/images/og-image-2026.png", "about": "Church websites and online giving",
+         "citation": [u for _, u in CHURCH_GUIDE_SOURCES]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in CHURCH_FAQ]},
+        breadcrumb_ld(crumbs_ld),
+    ]
+    toc = "\n".join(f'          <li><a href="#{sid}">{e(h)}</a> <span>{len(items)}</span></li>' for sid, h, _, items in CHURCH_CHECKLIST)
+    sections = []
+    for sid, h, intro, items in CHURCH_CHECKLIST:
+        lis = "\n".join(f"          <li><strong>{e(t)}.</strong> {e(d)}</li>" for t, d in items)
+        sections.append(f"""
+      <section class="wm-guideSection" aria-labelledby="{sid}">
+        <h2 id="{sid}">{e(h)}</h2>
+        <p>{e(intro)}</p>
+        <ul class="wm-checkList">
+{lis}
+        </ul>
+      </section>""")
+    faqs = "\n".join(f"        <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in CHURCH_FAQ)
+    sources = "\n".join(f'          <li><a href="{u}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in CHURCH_GUIDE_SOURCES)
+    return (head(title + " | Woolph", desc, path, graph, "article")
+            + header() + breadcrumb([("Home", "/"), ("Church website checklist", None)]) + f"""
+    <article class="wm-guide" aria-labelledby="guide-title">
+      <header class="wm-guideHead">
+        <p class="wm-eyebrow">Guide · Updated December 2026</p>
+        <h1 id="guide-title">The church website and online giving checklist.</h1>
+        <p class="wm-heroDescription"><strong>Short answer:</strong> a good church website gets a first-time guest to Sunday, makes giving take less than a minute from any phone, and stays current every week. Here are the {count} checks we use on every church site, in five groups. Tick them off against your own site.</p>
+        <p class="wm-guideByline">By <a href="/about/">Aaron Williams</a>, Woolph Marketing · Philadelphia web designer since 2020</p>
+      </header>
+
+      <section class="wm-guideSection" aria-labelledby="g-why">
+        <h2 id="g-why">Why it matters</h2>
+        <p>Lifeway Research found that <strong>37%</strong> of Protestant churchgoers who switched churches relied on church websites while looking for a new one. On the giving side, Ministry Brands' 2026 church giving report found that churches offering digital wallets, recurring giving and livestream giving were <strong>nearly twice as likely</strong> to report increased giving, yet only <strong>44%</strong> of churches offer recurring giving.</p>
+        <nav class="wm-guideToc" aria-label="Checklist sections">
+        <ol>
+{toc}
+        </ol>
+        </nav>
+      </section>
+{"".join(sections)}
+
+      <section class="wm-guideSection" aria-labelledby="g-next">
+        <h2 id="g-next">If your site misses more than a few</h2>
+        <p>Most churches can fix the first two groups in a week: put service times and a Give button where people can see them, and test giving on a phone. The harder part is the third group, keeping the site current, because it depends on someone having time every week.</p>
+        <p>That is what Woolph's church websites are built around: a custom site with giving built in for $1,250, then a $99 monthly Care plan where you send updates by email or text and they're made for you.</p>
+        <p><a class="wm-serviceMore" href="/services/church-websites-philadelphia/">Church websites at Woolph →</a> &nbsp; <a class="wm-serviceMore" href="/guides/website-cost-philadelphia/">What a church website costs →</a></p>
+      </section>
+
+      <section class="wm-guideSection wm-svcFaq" aria-labelledby="g-faq">
+        <h2 id="g-faq">Questions, answered</h2>
+{faqs}
+      </section>
+
+      <section class="wm-guideSection" aria-labelledby="g-sources">
+        <h2 id="g-sources">Sources</h2>
+        <ul class="wm-guideSources">
+{sources}
+        </ul>
+        <p class="wm-tableNote">Statistics as published by each source. Processing fees and nonprofit rates vary by provider; check yours for current pricing.</p>
+      </section>
+    </article>
+""" + contact_section("Church website checklist", heading="Want us to check your church's site?") + footer())
+
+
 if __name__ == "__main__":
     for i, c in enumerate(CASE_STUDIES):
         assert len(c["title"]) <= 62, (c["slug"], len(c["title"]))
@@ -556,3 +683,4 @@ if __name__ == "__main__":
     write("/about/", about_page())
     write("/contact/", contact_page())
     write("/guides/website-cost-philadelphia/", guide_page())
+    write(CHURCH_PATH, church_guide_page())

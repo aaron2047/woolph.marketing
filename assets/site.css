@@ -610,3 +610,15 @@ ul.wm-guideList { list-style: disc; } ol.wm-guideList { list-style: decimal; }
   .wm-navigation a:not(.wm-navCta) { min-width: 0; }
   .wm-wordmarkName { font-size: 20px; }
 }
+
+/* ---- Checklist guide (Dec 2026) ---- */
+.wm-checkList { display: grid; gap: 0; max-width: 68ch; list-style: none; padding: 0; margin-top: 8px; border-top: 1px solid var(--line); }
+.wm-checkList li { position: relative; padding: 15px 0 15px 40px; border-bottom: 1px solid var(--line); color: rgb(78, 81, 76); font-size: 17px; line-height: 1.6; }
+.wm-checkList li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 18px; height: 18px; border: 1.5px solid var(--signal); border-radius: 3px; }
+.wm-checkList strong { color: var(--ink); }
+.wm-guideToc ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 24px; list-style: decimal; padding-left: 1.2em; margin-top: 18px; font-size: 16px; }
+.wm-guideToc li::marker { color: var(--signal); }
+.wm-guideToc a { color: var(--ink); text-underline-offset: 3px; }
+.wm-guideToc span { color: var(--muted); font-family: var(--font-label); font-size: 12px; margin-left: 4px; }
+@media (max-width: 760px) { .wm-checkList li { font-size: 16px; padding-left: 34px; } }
+@media print { .wm-header, .wm-svcContact, .wm-footer, .wm-breadcrumb { display: none !important; } .wm-checkList li { break-inside: avoid; } }
