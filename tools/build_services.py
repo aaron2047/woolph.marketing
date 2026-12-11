@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from services_content import SERVICES, AUDIENCE_LABELS  # noqa: E402
 
 BASE = "https://woolph.marketing"
-CSS_V = "20261211c"
-JS_V = "20261211c"
+CSS_V = "20261211d"
+JS_V = "20261211d"
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 
 e = lambda t: html.escape(t, quote=True)
@@ -267,8 +267,8 @@ def page(s):
         <a href="/#services">Websites</a>
         <a href="/#growth" class="wm-navSecondary">Add-ons</a>
         <a href="/pricing/">Pricing</a>
-        <a href="/#work">Work</a>
-        <a href="/#about" class="wm-navSecondary">About</a>
+        <a href="/work/">Work</a>
+        <a href="/about/" class="wm-navSecondary">About</a>
         <a href="tel:+12159893221" class="wm-navPhone">(215) 989-3221</a>
         <a href="#enquiry" class="wm-navCta" data-start="Book a 20-minute call">Book a call</a>
       </nav>
@@ -360,7 +360,11 @@ def page(s):
 {footer_links}
       <a href="/pricing/">Pricing</a>
     </nav>
-    <nav class="wm-footerNav wm-footerNavPlain" aria-label="Contact">
+    <nav class="wm-footerNav wm-footerNavPlain" aria-label="Company">
+      <a href="/about/">About</a>
+      <a href="/work/">Work</a>
+      <a href="/guides/website-cost-philadelphia/">Website cost guide</a>
+      <a href="/contact/">Contact</a>
       <a href="tel:+12159893221">(215) 989-3221</a>
       <a href="mailto:woolphllc@gmail.com">woolphllc@gmail.com</a>
       <span>&copy; 2026 Woolph LLC · Philadelphia, PA</span>

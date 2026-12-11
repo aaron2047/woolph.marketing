@@ -181,7 +181,6 @@ SERVICES = [
             ("Maintain or hand off", "Kept current on a maintenance plan, or handed over with a workflow you can run yourself."),
         ],
         "proof": [
-            ("Talon Nail Bar", "Client · Live", "An appointment-only studio in Queen Village. A full site with integrated online booking, a service menu, a gallery, and no-walk-in enforcement built into the experience.", "https://talon-nailbar.vibepreview.app/", "Visit website ↗"),
             ("Children of Paradise Inc.", "+33% donations", "A website rebuild and donor experience redesign for a Philadelphia nonprofit, resulting in a 33% increase in total donations.", "/work/children-of-paradise/", "Read case study →"),
             ("Ms. Darkchild", "Client · Live", "A comedy and entertainment brand site with a self-serve admin, so the client uploads her own content and manages her calendar without a developer.", "https://msdarkchildcomedy.com/", "Visit website ↗"),
         ],
