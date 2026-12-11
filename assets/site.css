@@ -622,3 +622,6 @@ ul.wm-guideList { list-style: disc; } ol.wm-guideList { list-style: decimal; }
 .wm-guideToc span { color: var(--muted); font-family: var(--font-label); font-size: 12px; margin-left: 4px; }
 @media (max-width: 760px) { .wm-checkList li { font-size: 16px; padding-left: 34px; } }
 @media print { .wm-header, .wm-svcContact, .wm-footer, .wm-breadcrumb { display: none !important; } .wm-checkList li { break-inside: avoid; } }
+
+/* ---- Hero note (Dec 2026) ---- */
+.wm-heroNote { margin-top: 18px; color: var(--muted); font-family: var(--font-label); font-size: 13px; letter-spacing: 0.02em; }
