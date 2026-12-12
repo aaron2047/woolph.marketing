@@ -625,3 +625,8 @@ ul.wm-guideList { list-style: disc; } ol.wm-guideList { list-style: decimal; }
 
 /* ---- Hero note (Dec 2026) ---- */
 .wm-heroNote { margin-top: 18px; color: var(--muted); font-family: var(--font-label); font-size: 13px; letter-spacing: 0.02em; }
+
+/* ---- Calendar booking row (Dec 2026) ---- */
+.wm-calRow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
+.wm-calRow span { color: var(--muted); font-size: 14px; }
+.wm-engagement .wm-calRow span { color: inherit; opacity: .75; }
