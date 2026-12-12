@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from services_content import SERVICES, AUDIENCE_LABELS  # noqa: E402
 
 BASE = "https://woolph.marketing"
-CSS_V = "20261211h"
-JS_V = "20261211h"
+CSS_V = "20261212a"
+JS_V = "20261212a"
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 
 e = lambda t: html.escape(t, quote=True)
@@ -272,7 +272,7 @@ def page(s):
         <a href="/work/">Work</a>
         <a href="/about/" class="wm-navSecondary">About</a>
         <a href="tel:+12159893221" class="wm-navPhone">(215) 989-3221</a>
-        <a href="#enquiry" class="wm-navCta" data-start="Book a 20-minute call">Book a call</a>
+        <a href="https://cal.com/aaron-williams-woolph-marketing/20min" class="wm-navCta" target="_blank" rel="noopener">Book a call</a>
       </nav>
     </header>
 
@@ -286,7 +286,7 @@ def page(s):
         <h1 id="svc-title">{e(s['h1'])}</h1>
         <p class="wm-heroDescription">{e(s['lead'])}</p>
         <div class="wm-svcActions">
-          <a class="wm-primaryAction" href="#enquiry" data-start="Book a 20-minute call">{e(s.get('cta') or 'Talk about ' + s['short'].lower())}</a>
+          <a class="wm-primaryAction" href="https://cal.com/aaron-williams-woolph-marketing/20min" target="_blank" rel="noopener">{e(s.get('cta') or 'Talk about ' + s['short'].lower())}</a>
           <a class="wm-svcSecondary" href="/#work">See the work</a>
         </div>
       </div>
@@ -349,6 +349,7 @@ def page(s):
         <p class="wm-eyebrow">Start a conversation</p>
         <h2 id="contact-title">Book a 20-minute call.</h2>
         <p class="wm-svcContactNote">You'll work with Aaron Williams directly: the person who plans the strategy also builds it, with no handoffs. Expect a reply within two business days.</p>
+        <p class="wm-calRow"><a class="wm-primaryAction" href="https://cal.com/aaron-williams-woolph-marketing/20min" target="_blank" rel="noopener">Pick a time on my calendar</a><span>or send the form below and I'll reply by email.</span></p>
       </div>
 {enquiry_form(s['name'])}
     </section>
@@ -356,7 +357,7 @@ def page(s):
     <footer class="wm-footer">
       <span>Woolph Marketing</span>
       <span>Philadelphia websites for small businesses, churches &amp; ministries</span>
-      <a href="#enquiry">Book a 20-minute call</a>
+      <a href="https://cal.com/aaron-williams-woolph-marketing/20min" target="_blank" rel="noopener">Book a 20-minute call</a>
     </footer>
     <nav class="wm-footerNav" aria-label="Services">
 {footer_links}

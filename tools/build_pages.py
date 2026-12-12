@@ -76,7 +76,7 @@ def header(current=None):
         a("/work/", "Work", "work"),
         a("/about/", "About", "about", "wm-navSecondary"),
         '        <a href="tel:+12159893221" class="wm-navPhone">(215) 989-3221</a>',
-        '        <a href="#enquiry" class="wm-navCta" data-start="Book a 20-minute call">Book a call</a>',
+        '        <a href="https://cal.com/aaron-williams-woolph-marketing/20min" class="wm-navCta" target="_blank" rel="noopener">Book a call</a>',
     ])
     return f"""
     <header class="wm-header">
@@ -119,6 +119,7 @@ def contact_section(service, heading="Book a 20-minute call.", eyebrow="Start a 
         <p class="wm-eyebrow">{e(eyebrow)}</p>
         <h2 id="contact-title">{e(heading)}</h2>
         <p class="wm-svcContactNote">You'll talk with Aaron Williams directly: the person who plans your site also builds it and looks after it. Expect a reply within one business day.</p>
+        <p class="wm-calRow"><a class="wm-primaryAction" href="https://cal.com/aaron-williams-woolph-marketing/20min" target="_blank" rel="noopener">Pick a time on my calendar</a><span>or send the form below and I'll reply by email.</span></p>
       </div>
 {enquiry_form(service)}
     </section>
@@ -131,7 +132,7 @@ def footer():
     <footer class="wm-footer">
       <span>Woolph Marketing</span>
       <span>Philadelphia websites for small businesses, churches &amp; ministries</span>
-      <a href="#enquiry">Book a 20-minute call</a>
+      <a href="https://cal.com/aaron-williams-woolph-marketing/20min" target="_blank" rel="noopener">Book a 20-minute call</a>
     </footer>
     <nav class="wm-footerNav" aria-label="Services">
 {svc}
@@ -217,7 +218,7 @@ def case_page(c, idx):
         <p class="wm-heroDescription">{e(c['lead'])}</p>
         <div class="wm-svcActions">
           <a class="wm-primaryAction" href="{e(c['url'])}" target="_blank" rel="noopener">Visit the website ↗</a>
-          <a class="wm-svcSecondary" href="#enquiry" data-start="Book a 20-minute call">Book a call about yours</a>
+          <a class="wm-svcSecondary" href="https://cal.com/aaron-williams-woolph-marketing/20min" target="_blank" rel="noopener">Book a call about yours</a>
         </div>
       </div>
       <figure class="wm-heroArtwork wm-svcArtwork wm-caseShot">
@@ -349,7 +350,7 @@ def about_page():
           <p>Today Woolph builds fixed-price websites for small businesses, churches and ministries in Philadelphia and South Jersey, and works with clients anywhere in the US, keeping every site current on a monthly Care plan.</p>
         </div>
         <div class="wm-svcActions">
-          <a class="wm-primaryAction" href="#enquiry" data-start="Book a 20-minute call">Book a 20-minute call</a>
+          <a class="wm-primaryAction" href="https://cal.com/aaron-williams-woolph-marketing/20min" target="_blank" rel="noopener">Book a 20-minute call</a>
           <a class="wm-svcSecondary" href="/pricing/">See pricing</a>
         </div>
       </div>

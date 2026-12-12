@@ -124,7 +124,7 @@
       .then(function (res) {
         if (!res.ok) throw new Error('Formspree responded ' + res.status);
         form.reset();
-        setStatus('success', 'Thanks — your enquiry was sent. Woolph will reply by email.');
+        setStatus('success', 'Thanks, your enquiry was sent. Aaron will reply by email, usually within one business day.');
       })
       .catch(function () {
         status.className = 'wm-formFeedback wm-formFeedbackError';
