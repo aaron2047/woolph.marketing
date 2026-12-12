@@ -357,10 +357,6 @@ def about_page():
       <div class="wm-aboutAside">
         <figure class="wm-portrait"><img src="/images/aaron-portrait.webp" width="450" height="440" decoding="async" alt="Aaron Williams, founder of Woolph Marketing"></figure>
         <p class="wm-quote">“The strategist and the person who writes the code are the same person. That changes the pace of everything.”</p>
-        <p class="wm-eyebrow">Tools &amp; stack</p>
-        <ul class="wm-stack">
-          <li>HTML · CSS · JS</li><li>GitHub</li><li>Shopify / Liquid</li><li>Formspree</li><li>Make (Integromat)</li><li>Klaviyo</li><li>SEO &amp; content</li><li>AI-assisted development</li>
-        </ul>
       </div>
     </section>
 
