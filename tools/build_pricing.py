@@ -47,6 +47,13 @@ ADDONS = [
     ("social", "Social media posting", 149, "/services/social-media-management-philadelphia/", "A planned monthly calendar, written and scheduled for you."),
 ]
 BUNDLE = 297  # all three add-ons
+# Sold by quote: customers can add these to an order, but nothing is charged for them
+# at checkout. To give one a set price, move it to ADDONS (and check BUNDLE).
+QUOTE_ADDONS = [
+    ("email", "Email campaigns", "/services/email-marketing-philadelphia/", "Newsletters, broadcasts and automated welcome sequences."),
+    ("leads", "Lead generation", "/services/lead-generation-philadelphia/", "Landing pages, forms and fast follow-up for every enquiry."),
+    ("automation", "Marketing automation", "/services/marketing-automation-philadelphia/", "Reminders, review requests and onboarding that run on their own."),
+]
 HOSTING = 20  # hosting-only plan, no Care plan
 EDIT_RATE = 75  # per hour, for sites without a Care plan
 EDIT_BLOCK = "30-minute"  # billing increment
@@ -139,6 +146,11 @@ def page():
         for i, n, p, href, d in ADDONS
     )
     separate = sum(a[2] for a in ADDONS)
+    bundle_ids = ",".join(a[0] for a in ADDONS)
+    quotes = "\n".join(
+        f'          <li><span><a href="{href}">{e(n)}</a><small>{e(d)}</small></span><span class="wm-addonBuy"><span>Custom quote</span><button type="button" class="wm-addonToggle" data-addon="{i}" aria-pressed="false" aria-label="Add {e(n)} to cart">Add</button></span></li>'
+        for i, n, href, d in QUOTE_ADDONS
+    )
     faqs = "\n".join(f"        <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQS)
     footer_links = "\n".join(f'      <a href="/services/{x["slug"]}/">{e(x["name"])}</a>' for x in SERVICES)
 
@@ -241,7 +253,8 @@ def page():
         </div>
         <ul class="wm-serviceHighlights">
 {addons}
-          <li class="wm-addonBundle"><span><strong>All three together</strong><small>Save {money(separate - BUNDLE)} a month compared with adding them separately.</small></span><span>{money(BUNDLE)}/mo</span></li>
+          <li class="wm-addonBundle"><span><strong>All three together</strong><small>Save {money(separate - BUNDLE)} a month compared with adding them separately.</small></span><span class="wm-addonBuy"><span>{money(BUNDLE)}/mo</span><button type="button" class="wm-addonToggle" data-addon="{bundle_ids}" aria-pressed="false" aria-label="Add all three to cart">Add</button></span></li>
+{quotes}
         </ul>
       </div>
 

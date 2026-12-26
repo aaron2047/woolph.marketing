@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from build_pages import breadcrumb, footer, head, header, write, e  # noqa: E402
-from build_pricing import ADDONS, BUNDLE, HOSTING, TIERS, money  # noqa: E402
+from build_pricing import ADDONS, BUNDLE, HOSTING, QUOTE_ADDONS, TIERS, money  # noqa: E402
 from build_services import JS_V  # noqa: E402
 from shop import DEPOSIT_SHARE, FORM_ENDPOINT, PAYPAL_LINKS, PAYPAL_LIVE, REFUND_POLICY  # noqa: E402
 
@@ -35,6 +35,7 @@ def shop_data():
         "hosting": HOSTING,
         "addons": {i: {"name": n, "price": p} for i, n, p, _, _ in ADDONS},
         "bundle": BUNDLE,
+        "quotes": {i: n for i, n, _, _ in QUOTE_ADDONS},
     }
 
 
@@ -62,6 +63,7 @@ def checkout():
         option("radio", "pick-keep", "none", "I'll host it myself", "Woolph hands over the finished site.", "$0"),
     ])
     addons = "\n".join(option("checkbox", "pick-addon", i, n, d, f"{money(p)}/mo") for i, n, p, _, d in ADDONS)
+    quotes = "\n".join(option("checkbox", "pick-addon", i, n, d, "Custom quote") for i, n, _, d in QUOTE_ADDONS)
     data = json.dumps(shop_data(), ensure_ascii=False).replace("</", "<\\/")
     sep = sum(a[2] for a in ADDONS)
     return noindex(head("Checkout | Woolph Marketing", "Choose your website, Care plan and add-ons, then pay the deposit.", "/checkout/", [])) + header("pricing") + breadcrumb([("Home", "/"), ("Pricing", "/pricing/"), ("Checkout", None)]) + f"""
@@ -86,6 +88,11 @@ def checkout():
           <legend>Add-on services</legend>
 {addons}
           <p class="wm-pickHint" id="addon-hint">Choose all three for {money(BUNDLE)}/mo instead of {money(sep)}.</p>
+        </fieldset>
+        <fieldset class="wm-pickGroup">
+          <legend>Services priced to fit</legend>
+{quotes}
+          <p class="wm-pickHint">Aaron sends a quote for these. Nothing is charged until you approve it.</p>
         </fieldset>
         <fieldset class="wm-pickGroup wm-checkoutFields">
           <legend>Your details</legend>
@@ -121,6 +128,7 @@ def checkout():
             <div class="wm-summaryToday"><dt>Due today</dt><dd id="sum-today"></dd></div>
             <div><dt>Due at launch</dt><dd id="sum-launch"></dd></div>
             <div><dt>Monthly, from launch</dt><dd id="sum-monthly"></dd></div>
+            <div id="sum-quote-row" hidden><dt>Custom quote</dt><dd>To follow</dd></div>
           </dl>
           <button class="wm-submitButton" type="submit" id="checkout-submit">Continue</button>
           <p id="checkout-status" class="wm-formFeedback" role="status" aria-live="polite"></p>

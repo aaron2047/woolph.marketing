@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,401,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261225a" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261225b" />
 </head>
 <body>
 <main class="wm-site">
@@ -124,6 +124,25 @@
           </label>
           <p class="wm-pickHint" id="addon-hint">Choose all three for $297/mo instead of $347.</p>
         </fieldset>
+        <fieldset class="wm-pickGroup">
+          <legend>Services priced to fit</legend>
+          <label class="wm-pick">
+            <input type="checkbox" name="pick-addon" value="email">
+            <span class="wm-pickBody"><strong>Email campaigns</strong><small>Newsletters, broadcasts and automated welcome sequences.</small></span>
+            <span class="wm-pickPrice">Custom quote</span>
+          </label>
+          <label class="wm-pick">
+            <input type="checkbox" name="pick-addon" value="leads">
+            <span class="wm-pickBody"><strong>Lead generation</strong><small>Landing pages, forms and fast follow-up for every enquiry.</small></span>
+            <span class="wm-pickPrice">Custom quote</span>
+          </label>
+          <label class="wm-pick">
+            <input type="checkbox" name="pick-addon" value="automation">
+            <span class="wm-pickBody"><strong>Marketing automation</strong><small>Reminders, review requests and onboarding that run on their own.</small></span>
+            <span class="wm-pickPrice">Custom quote</span>
+          </label>
+          <p class="wm-pickHint">Aaron sends a quote for these. Nothing is charged until you approve it.</p>
+        </fieldset>
         <fieldset class="wm-pickGroup wm-checkoutFields">
           <legend>Your details</legend>
           <div class="wm-formGrid">
@@ -158,6 +177,7 @@
             <div class="wm-summaryToday"><dt>Due today</dt><dd id="sum-today"></dd></div>
             <div><dt>Due at launch</dt><dd id="sum-launch"></dd></div>
             <div><dt>Monthly, from launch</dt><dd id="sum-monthly"></dd></div>
+            <div id="sum-quote-row" hidden><dt>Custom quote</dt><dd>To follow</dd></div>
           </dl>
           <button class="wm-submitButton" type="submit" id="checkout-submit">Continue</button>
           <p id="checkout-status" class="wm-formFeedback" role="status" aria-live="polite"></p>
@@ -167,7 +187,7 @@
         </aside>
       </form>
     </section>
-    <script type="application/json" id="shop-data">{"tiers": {"launch": {"name": "Launch", "price": 350, "care": 39, "deposit": 175, "link": "https://www.paypal.com/ncp/payment/9EXVM92TPMPP8"}, "business": {"name": "Business", "price": 750, "care": 59, "deposit": 375, "link": "https://www.paypal.com/ncp/payment/SSUFGTT86C2Q4"}, "storefront": {"name": "Storefront & Giving", "price": 1250, "care": 99, "deposit": 625, "link": "https://www.paypal.com/ncp/payment/M2AXPYCUFW3NY"}}, "hosting": 20, "addons": {"missed-call": {"name": "Missed-call text-back", "price": 49}, "reputation": {"name": "Reputation management", "price": 149}, "social": {"name": "Social media posting", "price": 149}}, "bundle": 297}</script>
+    <script type="application/json" id="shop-data">{"tiers": {"launch": {"name": "Launch", "price": 350, "care": 39, "deposit": 175, "link": "https://www.paypal.com/ncp/payment/9EXVM92TPMPP8"}, "business": {"name": "Business", "price": 750, "care": 59, "deposit": 375, "link": "https://www.paypal.com/ncp/payment/SSUFGTT86C2Q4"}, "storefront": {"name": "Storefront & Giving", "price": 1250, "care": 99, "deposit": 625, "link": "https://www.paypal.com/ncp/payment/M2AXPYCUFW3NY"}}, "hosting": 20, "addons": {"missed-call": {"name": "Missed-call text-back", "price": 49}, "reputation": {"name": "Reputation management", "price": 149}, "social": {"name": "Social media posting", "price": 149}}, "bundle": 297, "quotes": {"email": "Email campaigns", "leads": "Lead generation", "automation": "Marketing automation"}}</script>
 
     <footer class="wm-footer">
       <span>Woolph Marketing</span>
@@ -198,7 +218,7 @@
 
   </div>
 </main>
-<script src="/assets/site.js?v=20261225a" defer></script>
-<script src="/assets/checkout.js?v=20261225a" defer></script>
+<script src="/assets/site.js?v=20261225b" defer></script>
+<script src="/assets/checkout.js?v=20261225b" defer></script>
 </body>
 </html>

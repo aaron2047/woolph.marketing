@@ -27,6 +27,8 @@
   var money = function (n) { return '$' + n.toLocaleString('en-US'); };
   var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
   var addonIds = Object.keys(shop.addons);
+  var setPrice = function (c) { return c.addons.filter(function (id) { return own(shop.addons, id); }); };
+  var toQuote = function (c) { return c.addons.filter(function (id) { return own(shop.quotes, id); }); };
   var KEEP = ['care', 'hosting', 'none'];
 
   /* Start from the saved cart; ?plan=business in the address wins. */
@@ -51,28 +53,29 @@
   }
 
   function price(c) {
-    var t = shop.tiers[c.plan], lines = [[t.name + ' website', money(t.price)]], monthly = 0;
+    var t = shop.tiers[c.plan], lines = [[t.name + ' website', money(t.price)]], monthly = 0, picked = setPrice(c);
     if (c.keep === 'care') { monthly += t.care; lines.push([t.name + ' Care plan', money(t.care) + '/mo']); }
     if (c.keep === 'hosting') { monthly += shop.hosting; lines.push(['Hosting only', money(shop.hosting) + '/mo']); }
-    if (c.addons.length === addonIds.length) {
+    if (picked.length === addonIds.length) {
       monthly += shop.bundle;
-      lines.push(['All three add-ons', money(shop.bundle) + '/mo']);
+      lines.push(['Text-back, reputation and social', money(shop.bundle) + '/mo']);
     } else {
-      c.addons.forEach(function (id) {
+      picked.forEach(function (id) {
         monthly += shop.addons[id].price;
         lines.push([shop.addons[id].name, money(shop.addons[id].price) + '/mo']);
       });
     }
+    toQuote(c).forEach(function (id) { lines.push([shop.quotes[id], 'Quote']); });
     return { tier: t, lines: lines, today: t.deposit, launch: t.price - t.deposit, monthly: monthly };
   }
 
   function hint(c) {
-    var sum = 0;
-    c.addons.forEach(function (id) { sum += shop.addons[id].price; });
+    var sum = 0, picked = setPrice(c);
+    picked.forEach(function (id) { sum += shop.addons[id].price; });
     var all = addonIds.reduce(function (s, id) { return s + shop.addons[id].price; }, 0);
-    if (c.addons.length === addonIds.length) return 'All three: you save ' + money(all - shop.bundle) + ' a month.';
-    if (c.addons.length === addonIds.length - 1 && sum >= shop.bundle) {
-      var missing = addonIds.filter(function (id) { return c.addons.indexOf(id) < 0; })[0];
+    if (picked.length === addonIds.length) return 'All three: you save ' + money(all - shop.bundle) + ' a month.';
+    if (picked.length === addonIds.length - 1 && sum >= shop.bundle) {
+      var missing = addonIds.filter(function (id) { return picked.indexOf(id) < 0; })[0];
       return 'Add ' + shop.addons[missing].name.toLowerCase() + ' and all three cost ' + money(shop.bundle) + '/mo, less than these two.';
     }
     return 'Choose all three for ' + money(shop.bundle) + '/mo instead of ' + money(all) + '.';
@@ -92,6 +95,7 @@
     $('sum-today').textContent = money(p.today);
     $('sum-launch').textContent = money(p.launch);
     $('sum-monthly').textContent = p.monthly ? money(p.monthly) : '$0';
+    $('sum-quote-row').hidden = !toQuote(c).length;
     $('addon-hint').textContent = hint(c);
     btn.textContent = p.tier.link ? 'Pay ' + money(p.today) + ' with PayPal' : 'Place order';
     $('checkout-fine').textContent = p.tier.link
@@ -129,6 +133,7 @@
     body.append('due_today', money(p.today));
     body.append('due_at_launch', money(p.launch));
     body.append('monthly_from_launch', money(p.monthly));
+    if (toQuote(c).length) body.append('quote_needed', toQuote(c).map(function (id) { return shop.quotes[id]; }).join(', '));
     body.append('payment', p.tier.link ? 'Sent to PayPal. Check PayPal for the payment before starting.' : 'Send a PayPal invoice for the deposit.');
 
     var label = btn.textContent;

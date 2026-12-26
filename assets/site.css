@@ -685,3 +685,8 @@ ul.wm-guideList { list-style: disc; } ol.wm-guideList { list-style: decimal; }
 }
 /* Phones: the cart takes the Work link's place so the menu still fits. */
 @media (max-width: 640px) { .wm-navigation:has(.wm-navCart) a[href="/work/"] { display: none; } }
+.wm-rowActions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 16px; }
+.wm-rowActions .wm-addonToggle { min-width: 112px; }
+.wm-rowActions .wm-serviceMore { margin-top: 0; }
+#sum-quote-row[hidden] { display: none; }
+@media (min-width: 901px) { .wm-summary { max-height: calc(100vh - 116px); overflow-y: auto; } }

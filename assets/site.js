@@ -54,15 +54,19 @@
   function paintToggles() {
     var on = window.wmCart.get().addons;
     toggles.forEach(function (b) {
-      var added = on.indexOf(b.getAttribute('data-addon')) > -1;
+      var added = b.getAttribute('data-addon').split(',').every(function (id) { return on.indexOf(id) > -1; });
       b.setAttribute('aria-pressed', added ? 'true' : 'false');
-      b.textContent = added ? 'Added' : 'Add';
+      if (!b.dataset.label) b.dataset.label = b.textContent;
+      b.textContent = added ? 'Added' : b.dataset.label;
     });
   }
   toggles.forEach(function (b) {
     b.addEventListener('click', function () {
-      var c = window.wmCart.get(), id = b.getAttribute('data-addon'), at = c.addons.indexOf(id);
-      if (at > -1) c.addons.splice(at, 1); else c.addons.push(id);
+      /* One id, or several separated by commas for a bundle */
+      var c = window.wmCart.get(), ids = b.getAttribute('data-addon').split(',');
+      var had = ids.every(function (id) { return c.addons.indexOf(id) > -1; });
+      c.addons = c.addons.filter(function (id) { return ids.indexOf(id) < 0; });
+      if (!had) c.addons = c.addons.concat(ids);
       window.wmCart.set(c);
       paintToggles();
     });
