@@ -15,6 +15,7 @@ PAYPAL_LINKS = {
 }
 
 FORM_ENDPOINT = "https://formspree.io/f/mljrzjqk"
+REFUND_POLICY = "Your deposit is fully refundable until work begins. Once work has started, it is non-refundable."
 DEPOSIT_SHARE = 0.5  # 50% to start, 50% at launch
 
 # Every link must be a PayPal payment link; anything else stops the build.

@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from build_pages import breadcrumb, footer, head, header, write, e  # noqa: E402
 from build_pricing import ADDONS, BUNDLE, HOSTING, TIERS, money  # noqa: E402
 from build_services import JS_V  # noqa: E402
-from shop import DEPOSIT_SHARE, FORM_ENDPOINT, PAYPAL_LINKS, PAYPAL_LIVE  # noqa: E402
+from shop import DEPOSIT_SHARE, FORM_ENDPOINT, PAYPAL_LINKS, PAYPAL_LIVE, REFUND_POLICY  # noqa: E402
 
 
 def deposit(t):
@@ -125,6 +125,7 @@ def checkout():
           <button class="wm-submitButton" type="submit" id="checkout-submit">Continue</button>
           <p id="checkout-status" class="wm-formFeedback" role="status" aria-live="polite"></p>
           <p class="wm-summaryFine" id="checkout-fine"></p>
+          <p class="wm-summaryFine">{e(REFUND_POLICY)}</p>
           <p class="wm-summaryFine">Questions first? <a href="https://cal.com/aaron-williams-woolph-marketing/20min" target="_blank" rel="noopener">Book a 20-minute call</a></p>
         </aside>
       </form>

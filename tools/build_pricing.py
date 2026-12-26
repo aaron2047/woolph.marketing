@@ -11,7 +11,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from build_services import BASE, CSS_V, JS_V, enquiry_form  # noqa: E402
 from services_content import SERVICES  # noqa: E402
-from shop import PAYPAL_LIVE  # noqa: E402
+from shop import PAYPAL_LIVE, REFUND_POLICY  # noqa: E402
 
 e = lambda t: html.escape(t, quote=True)
 
@@ -56,6 +56,7 @@ FAQS = [
     ("Is the Care plan required?", "No. You own your site either way. If you only need your site kept online, choose Hosting only for $20 a month: hosting, SSL, and uptime monitoring, with edits and updates billed at $75 an hour, in 30-minute blocks, when you need them. Or host it yourself and Woolph can hand over a simple workflow so you can manage it."),
     ("What is the difference between Hosting only and a Care plan?", "Hosting only keeps your site online and secure for $20 a month. A Care plan adds security and software updates, monthly content edits, form upkeep, and a monthly check-in on traffic and search."),
     ("How do payments work?", "Add a website to your cart and check out online. Builds are 50% to start and 50% at launch, paid " + ("on PayPal's secure page with PayPal or a card" if PAYPAL_LIVE else "through a PayPal invoice") + ". Care plans and add-ons are billed monthly from launch, with no long-term contract. Pay for a Care plan a year in advance and get two months free."),
+    ("Is the deposit refundable?", REFUND_POLICY),
     ("Do I own my website?", "Yes. Your domain, your content, and your site belong to you. Sites are custom-coded, not locked inside a website-builder subscription."),
     ("How does online giving work for churches and ministries?", "Giving pages are connected to a secure payment provider so members and supporters can give once or set up recurring gifts from their phone. The payment provider's standard processing fees apply to each gift."),
     ("How much do edits cost without a Care plan?", "Edits, updates, and fixes on sites without a Care plan are $75 an hour, billed in 30-minute blocks, and you approve the estimate before any work starts. Care plan clients get small monthly edits included."),
