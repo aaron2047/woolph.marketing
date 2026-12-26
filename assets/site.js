@@ -10,6 +10,66 @@
     setScrolled();
   }
 
+  /* ── Cart ────────────────────────────────────────────────────────────────
+     { plan, keep, addons } kept in this browser only. Shared with checkout.js. */
+  var CART_KEY = 'wm-cart';
+  var memory = null;
+  function clean(c) {
+    c = c && typeof c === 'object' ? c : {};
+    return { plan: c.plan || null, keep: c.keep || null, addons: Array.isArray(c.addons) ? c.addons : [] };
+  }
+  function cartLink() {
+    var nav = document.querySelector('.wm-navigation');
+    if (!nav) return;
+    var c = window.wmCart.get();
+    var count = (c.plan ? 1 : 0) + c.addons.length;
+    var link = nav.querySelector('.wm-navCart');
+    if (!count) { if (link) link.remove(); return; }
+    if (!link) {
+      link = document.createElement('a');
+      link.className = 'wm-navCart';
+      link.href = '/checkout/';
+      nav.insertBefore(link, nav.querySelector('.wm-navCta'));
+    }
+    link.textContent = 'Cart (' + count + ')';
+  }
+  window.wmCart = {
+    get: function () {
+      try { return clean(JSON.parse(localStorage.getItem(CART_KEY)) || memory); } catch (e) { return clean(memory); }
+    },
+    set: function (c) {
+      memory = clean(c);
+      try { localStorage.setItem(CART_KEY, JSON.stringify(memory)); } catch (e) { /* private mode: keep in memory */ }
+      cartLink();
+    },
+    clear: function () {
+      memory = null;
+      try { localStorage.removeItem(CART_KEY); } catch (e) { /* nothing stored */ }
+      cartLink();
+    }
+  };
+  cartLink();
+
+  var toggles = document.querySelectorAll('[data-addon]');
+  function paintToggles() {
+    var on = window.wmCart.get().addons;
+    toggles.forEach(function (b) {
+      var added = on.indexOf(b.getAttribute('data-addon')) > -1;
+      b.setAttribute('aria-pressed', added ? 'true' : 'false');
+      b.textContent = added ? 'Added' : 'Add';
+    });
+  }
+  toggles.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var c = window.wmCart.get(), id = b.getAttribute('data-addon'), at = c.addons.indexOf(id);
+      if (at > -1) c.addons.splice(at, 1); else c.addons.push(id);
+      window.wmCart.set(c);
+      paintToggles();
+    });
+  });
+  paintToggles();
+  window.addEventListener('pageshow', function () { cartLink(); paintToggles(); });
+
   /* ── Scroll reveal ───────────────────────────────────────────────────────
      Elements start visible (so the page works without JS), then are hidden
      and revealed once they scroll into view. */

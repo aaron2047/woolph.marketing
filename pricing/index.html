@@ -281,7 +281,7 @@
           "name": "How do payments work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Builds are 50% to start and 50% at launch. Care plans and add-ons are billed monthly, with no long-term contract. Pay for a Care plan a year in advance and get two months free."
+            "text": "Add a website to your cart and check out online. Builds are 50% to start and 50% at launch, paid through a PayPal invoice. Care plans and add-ons are billed monthly from launch, with no long-term contract. Pay for a Care plan a year in advance and get two months free."
           }
         },
         {
@@ -324,7 +324,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,401,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261212a" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261225a" />
 </head>
 <body>
 <main class="wm-site">
@@ -368,7 +368,7 @@
           <p class="wm-tierFor">A standalone one-page site or lead magnet: one offer, one audience, one clear next step.</p>
           <ul class="wm-serviceBullets"><li>One mobile-first page</li><li>Lead form or booking link</li><li>Local SEO basics &amp; Google-ready markup</li><li>Live in about 3–5 business days</li></ul>
           <p class="wm-tierCare">then <strong>$39/mo</strong> Care plan</p>
-          <a class="wm-tierAction" href="#enquiry" data-plan="Launch — $350 + Care $39/mo">Start with Launch</a>
+          <a class="wm-tierAction" href="/checkout/?plan=launch" aria-label="Add Launch to cart">Add to cart</a>
         </article>
         <article class="wm-tier wm-tierFeatured">
           <p class="wm-tierBadge">Most popular</p>
@@ -377,7 +377,7 @@
           <p class="wm-tierFor">A multi-page website for a small business, church or ministry that needs to be found and trusted.</p>
           <ul class="wm-serviceBullets"><li>Up to 5 pages (home, services, about, contact, plus one)</li><li>Contact &amp; enquiry forms with lead notifications</li><li>On-page SEO, sitemap &amp; Google Business Profile alignment</li><li>Live in about 7 business days</li></ul>
           <p class="wm-tierCare">then <strong>$59/mo</strong> Care plan</p>
-          <a class="wm-tierAction" href="#enquiry" data-plan="Business — $750 + Care $59/mo">Start with Business</a>
+          <a class="wm-tierAction" href="/checkout/?plan=business" aria-label="Add Business to cart">Add to cart</a>
         </article>
         <article class="wm-tier">
           <p class="wm-tierName"><span class="wm-serviceNumber">03</span> Storefront &amp; Giving</p>
@@ -385,7 +385,7 @@
           <p class="wm-tierFor">Everything in Business, plus a way to take payments: an online store, or online giving for churches and ministries.</p>
           <ul class="wm-serviceBullets"><li>Online store or giving page (tithes, offerings, recurring gifts)</li><li>Product or giving pages with secure checkout</li><li>Order, payment &amp; gift notifications</li><li>Live in about 10–14 business days</li></ul>
           <p class="wm-tierCare">then <strong>$99/mo</strong> Care plan</p>
-          <a class="wm-tierAction" href="#enquiry" data-plan="Storefront &amp; Giving — $1,250 + Care $99/mo">Start with Storefront</a>
+          <a class="wm-tierAction" href="/checkout/?plan=storefront" aria-label="Add Storefront &amp; Giving to cart">Add to cart</a>
         </article>
       </div>
 
@@ -416,9 +416,9 @@
           <h2>Add more when you're ready to grow</h2>
         </div>
         <ul class="wm-serviceHighlights">
-          <li><span><a href="/services/marketing-automation-philadelphia/">Missed-call text-back</a><small>Every missed caller gets an instant text from your business.</small></span><span>$49/mo</span></li>
-          <li><span><a href="/services/reputation-management-philadelphia/">Reputation management</a><small>Review requests, monitoring, and replies to every review.</small></span><span>$149/mo</span></li>
-          <li><span><a href="/services/social-media-management-philadelphia/">Social media posting</a><small>A planned monthly calendar, written and scheduled for you.</small></span><span>$149/mo</span></li>
+          <li><span><a href="/services/marketing-automation-philadelphia/">Missed-call text-back</a><small>Every missed caller gets an instant text from your business.</small></span><span class="wm-addonBuy"><span>$49/mo</span><button type="button" class="wm-addonToggle" data-addon="missed-call" aria-pressed="false" aria-label="Add Missed-call text-back to cart">Add</button></span></li>
+          <li><span><a href="/services/reputation-management-philadelphia/">Reputation management</a><small>Review requests, monitoring, and replies to every review.</small></span><span class="wm-addonBuy"><span>$149/mo</span><button type="button" class="wm-addonToggle" data-addon="reputation" aria-pressed="false" aria-label="Add Reputation management to cart">Add</button></span></li>
+          <li><span><a href="/services/social-media-management-philadelphia/">Social media posting</a><small>A planned monthly calendar, written and scheduled for you.</small></span><span class="wm-addonBuy"><span>$149/mo</span><button type="button" class="wm-addonToggle" data-addon="social" aria-pressed="false" aria-label="Add Social media posting to cart">Add</button></span></li>
           <li class="wm-addonBundle"><span><strong>All three together</strong><small>Save $50 a month compared with adding them separately.</small></span><span>$297/mo</span></li>
         </ul>
       </div>
@@ -438,7 +438,7 @@
         <details><summary>Why is there a monthly Care plan?</summary><p>A website needs hosting, security updates, and small changes to stay useful. The Care plan covers all of that for a flat monthly price, so you never get a surprise bill for keeping your site online.</p></details>
         <details><summary>Is the Care plan required?</summary><p>No. You own your site either way. If you only need your site kept online, choose Hosting only for $20 a month: hosting, SSL, and uptime monitoring, with edits and updates billed at $75 an hour, in 30-minute blocks, when you need them. Or host it yourself and Woolph can hand over a simple workflow so you can manage it.</p></details>
         <details><summary>What is the difference between Hosting only and a Care plan?</summary><p>Hosting only keeps your site online and secure for $20 a month. A Care plan adds security and software updates, monthly content edits, form upkeep, and a monthly check-in on traffic and search.</p></details>
-        <details><summary>How do payments work?</summary><p>Builds are 50% to start and 50% at launch. Care plans and add-ons are billed monthly, with no long-term contract. Pay for a Care plan a year in advance and get two months free.</p></details>
+        <details><summary>How do payments work?</summary><p>Add a website to your cart and check out online. Builds are 50% to start and 50% at launch, paid through a PayPal invoice. Care plans and add-ons are billed monthly from launch, with no long-term contract. Pay for a Care plan a year in advance and get two months free.</p></details>
         <details><summary>Do I own my website?</summary><p>Yes. Your domain, your content, and your site belong to you. Sites are custom-coded, not locked inside a website-builder subscription.</p></details>
         <details><summary>How does online giving work for churches and ministries?</summary><p>Giving pages are connected to a secure payment provider so members and supporters can give once or set up recurring gifts from their phone. The payment provider&#x27;s standard processing fees apply to each gift.</p></details>
         <details><summary>How much do edits cost without a Care plan?</summary><p>Edits, updates, and fixes on sites without a Care plan are $75 an hour, billed in 30-minute blocks, and you approve the estimate before any work starts. Care plan clients get small monthly edits included.</p></details>
@@ -530,6 +530,6 @@
 
   </div>
 </main>
-<script src="/assets/site.js?v=20261212a" defer></script>
+<script src="/assets/site.js?v=20261225a" defer></script>
 </body>
 </html>

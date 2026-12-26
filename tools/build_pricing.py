@@ -11,22 +11,23 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from build_services import BASE, CSS_V, JS_V, enquiry_form  # noqa: E402
 from services_content import SERVICES  # noqa: E402
+from shop import PAYPAL_LIVE  # noqa: E402
 
 e = lambda t: html.escape(t, quote=True)
 
 TIERS = [
     {
-        "num": "01", "name": "Launch", "price": 350, "care": 39, "featured": False,
+        "id": "launch", "num": "01", "name": "Launch", "price": 350, "care": 39, "featured": False,
         "for": "A standalone one-page site or lead magnet: one offer, one audience, one clear next step.",
         "bullets": ["One mobile-first page", "Lead form or booking link", "Local SEO basics & Google-ready markup", "Live in about 3–5 business days"],
     },
     {
-        "num": "02", "name": "Business", "price": 750, "care": 59, "featured": True,
+        "id": "business", "num": "02", "name": "Business", "price": 750, "care": 59, "featured": True,
         "for": "A multi-page website for a small business, church or ministry that needs to be found and trusted.",
         "bullets": ["Up to 5 pages (home, services, about, contact, plus one)", "Contact & enquiry forms with lead notifications", "On-page SEO, sitemap & Google Business Profile alignment", "Live in about 7 business days"],
     },
     {
-        "num": "03", "name": "Storefront & Giving", "price": 1250, "care": 99, "featured": False,
+        "id": "storefront", "num": "03", "name": "Storefront & Giving", "price": 1250, "care": 99, "featured": False,
         "for": "Everything in Business, plus a way to take payments: an online store, or online giving for churches and ministries.",
         "bullets": ["Online store or giving page (tithes, offerings, recurring gifts)", "Product or giving pages with secure checkout", "Order, payment & gift notifications", "Live in about 10–14 business days"],
     },
@@ -41,9 +42,9 @@ CARE = [
 ]
 
 ADDONS = [
-    ("Missed-call text-back", 49, "/services/marketing-automation-philadelphia/", "Every missed caller gets an instant text from your business."),
-    ("Reputation management", 149, "/services/reputation-management-philadelphia/", "Review requests, monitoring, and replies to every review."),
-    ("Social media posting", 149, "/services/social-media-management-philadelphia/", "A planned monthly calendar, written and scheduled for you."),
+    ("missed-call", "Missed-call text-back", 49, "/services/marketing-automation-philadelphia/", "Every missed caller gets an instant text from your business."),
+    ("reputation", "Reputation management", 149, "/services/reputation-management-philadelphia/", "Review requests, monitoring, and replies to every review."),
+    ("social", "Social media posting", 149, "/services/social-media-management-philadelphia/", "A planned monthly calendar, written and scheduled for you."),
 ]
 BUNDLE = 297  # all three add-ons
 HOSTING = 20  # hosting-only plan, no Care plan
@@ -54,7 +55,7 @@ FAQS = [
     ("Why is there a monthly Care plan?", "A website needs hosting, security updates, and small changes to stay useful. The Care plan covers all of that for a flat monthly price, so you never get a surprise bill for keeping your site online."),
     ("Is the Care plan required?", "No. You own your site either way. If you only need your site kept online, choose Hosting only for $20 a month: hosting, SSL, and uptime monitoring, with edits and updates billed at $75 an hour, in 30-minute blocks, when you need them. Or host it yourself and Woolph can hand over a simple workflow so you can manage it."),
     ("What is the difference between Hosting only and a Care plan?", "Hosting only keeps your site online and secure for $20 a month. A Care plan adds security and software updates, monthly content edits, form upkeep, and a monthly check-in on traffic and search."),
-    ("How do payments work?", "Builds are 50% to start and 50% at launch. Care plans and add-ons are billed monthly, with no long-term contract. Pay for a Care plan a year in advance and get two months free."),
+    ("How do payments work?", "Add a website to your cart and check out online. Builds are 50% to start and 50% at launch, paid " + ("on PayPal's secure page with PayPal or a card" if PAYPAL_LIVE else "through a PayPal invoice") + ". Care plans and add-ons are billed monthly from launch, with no long-term contract. Pay for a Care plan a year in advance and get two months free."),
     ("Do I own my website?", "Yes. Your domain, your content, and your site belong to you. Sites are custom-coded, not locked inside a website-builder subscription."),
     ("How does online giving work for churches and ministries?", "Giving pages are connected to a secure payment provider so members and supporters can give once or set up recurring gifts from their phone. The payment provider's standard processing fees apply to each gift."),
     ("How much do edits cost without a Care plan?", "Edits, updates, and fixes on sites without a Care plan are $75 an hour, billed in 30-minute blocks, and you approve the estimate before any work starts. Care plan clients get small monthly edits included."),
@@ -89,7 +90,7 @@ def jsonld():
         "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{EDIT_RATE}.00", "priceCurrency": "USD", "unitCode": "HUR"},
         "itemOffered": {"@type": "Service", "name": "Website edits and updates"},
     })
-    for name, price, href, _ in ADDONS:
+    for _, name, price, href, _ in ADDONS:
         offers.append({
             "@type": "Offer", "name": name, "priceCurrency": "USD", "url": BASE + href,
             "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{price}.00", "priceCurrency": "USD", "unitCode": "MON"},
@@ -123,21 +124,20 @@ def page():
     for t in TIERS:
         badge = '\n          <p class="wm-tierBadge">Most popular</p>' if t["featured"] else ""
         bullets = "".join(f"<li>{e(b)}</li>" for b in t["bullets"])
-        plan = f"{t['name']} — {money(t['price'])} + Care {money(t['care'])}/mo"
         tiers.append(f"""        <article class="wm-tier{' wm-tierFeatured' if t['featured'] else ''}">{badge}
           <p class="wm-tierName"><span class="wm-serviceNumber">{t['num']}</span> {e(t['name'])}</p>
           <p class="wm-tierPrice"><span>{money(t['price'])}</span> one-time build</p>
           <p class="wm-tierFor">{e(t['for'])}</p>
           <ul class="wm-serviceBullets">{bullets}</ul>
           <p class="wm-tierCare">then <strong>{money(t['care'])}/mo</strong> Care plan</p>
-          <a class="wm-tierAction" href="#enquiry" data-plan="{e(plan)}">Start with {e(t['name'].split(' ')[0])}</a>
+          <a class="wm-tierAction" href="/checkout/?plan={t['id']}" aria-label="Add {e(t['name'])} to cart">Add to cart</a>
         </article>""")
     care = "".join(f"<li>{e(c)}</li>" for c in CARE)
     addons = "\n".join(
-        f'          <li><span><a href="{href}">{e(n)}</a><small>{e(d)}</small></span><span>{money(p)}/mo</span></li>'
-        for n, p, href, d in ADDONS
+        f'          <li><span><a href="{href}">{e(n)}</a><small>{e(d)}</small></span><span class="wm-addonBuy"><span>{money(p)}/mo</span><button type="button" class="wm-addonToggle" data-addon="{i}" aria-pressed="false" aria-label="Add {e(n)} to cart">Add</button></span></li>'
+        for i, n, p, href, d in ADDONS
     )
-    separate = sum(p for _, p, _, _ in ADDONS)
+    separate = sum(a[2] for a in ADDONS)
     faqs = "\n".join(f"        <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQS)
     footer_links = "\n".join(f'      <a href="/services/{x["slug"]}/">{e(x["name"])}</a>' for x in SERVICES)
 

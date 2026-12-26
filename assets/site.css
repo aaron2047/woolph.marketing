@@ -628,3 +628,60 @@ ul.wm-guideList { list-style: disc; } ol.wm-guideList { list-style: decimal; }
 .wm-calRow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
 .wm-calRow span { color: var(--muted); font-size: 14px; }
 .wm-engagement .wm-calRow span { color: inherit; opacity: .75; }
+
+/* ---- Cart + checkout (Dec 2026) ---- */
+.wm-navigation a.wm-navCart { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wm-addonBuy { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+.wm-addonToggle { min-width: 78px; min-height: 44px; padding: 0 14px; border: 1px solid var(--ink); background: transparent; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .14s, color .14s; }
+.wm-addonToggle:hover, .wm-addonToggle[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.wm-addonToggle:focus-visible, .wm-tierAction:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+.wm-checkout { padding-block: clamp(36px, 4.5vw, 64px) clamp(76px, 9vw, 128px); }
+.wm-checkoutHead { margin-bottom: clamp(28px, 3.5vw, 44px); }
+.wm-checkout h1 { font-size: clamp(40px, 4.8vw, 66px); line-height: 1.04; }
+.wm-checkoutHead p, .wm-checkoutNote { margin-top: 14px; max-width: 56ch; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.wm-checkoutGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 384px); align-items: start; gap: clamp(32px, 5vw, 72px); }
+.wm-checkoutMain { display: grid; gap: clamp(34px, 4vw, 48px); min-width: 0; }
+.wm-pickGroup { min-width: 0; }
+.wm-pickGroup legend { padding: 0 0 14px; font-size: 20px; font-weight: 600; letter-spacing: -0.012em; }
+.wm-pick { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: start; gap: 14px; padding: 17px 20px; border: 1px solid var(--line); background: var(--card); cursor: pointer; }
+.wm-pick + .wm-pick { margin-top: -1px; }
+.wm-pick:hover { background: #fff; }
+.wm-pick:has(input:checked) { z-index: 1; border-color: var(--ink); }
+.wm-pick:has(input:focus-visible) { z-index: 2; outline: 3px solid var(--signal); outline-offset: 2px; }
+.wm-pick input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--signal); }
+.wm-pick input:focus-visible { outline: none; }
+.wm-pickBody { display: grid; gap: 3px; }
+.wm-pickBody strong { font-size: 16px; font-weight: 600; }
+.wm-pickBody small { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.wm-pickPrice { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wm-pickHint { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.wm-checkoutFields .wm-fieldLabel { color: var(--muted); }
+.wm-checkoutFields :is(.wm-fieldInput, .wm-fieldTextarea) { background: var(--card); font-size: 16px; }
+.wm-checkoutFields .wm-fieldTextarea { min-height: 104px; }
+.wm-checkoutFields [aria-invalid="true"] { border-color: var(--signal); box-shadow: inset 0 0 0 1px var(--signal); }
+.wm-summary { position: sticky; top: 96px; padding: clamp(22px, 2.4vw, 30px); background: var(--night); color: rgb(246, 244, 238); }
+.wm-summary h2 { font-size: 26px; }
+.wm-summaryLines { margin-top: 18px; border-top: 1px solid rgba(246, 244, 238, 0.24); }
+.wm-summaryLines li, .wm-summaryTotals > div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; font-variant-numeric: tabular-nums; }
+.wm-summaryLines li { padding: 11px 0; border-bottom: 1px solid rgba(246, 244, 238, 0.24); font-size: 15px; }
+.wm-summaryLines li span:last-child { white-space: nowrap; }
+.wm-summaryTotals { display: grid; gap: 8px; margin-top: 20px; font-size: 15px; }
+.wm-summaryTotals dt { color: rgba(246, 244, 238, 0.82); }
+.wm-summaryTotals .wm-summaryToday { margin-bottom: 6px; }
+.wm-summaryToday dt { color: inherit; font-weight: 600; font-size: 16px; }
+.wm-summaryToday dd { font-family: var(--font-display); font-size: 44px; line-height: 1; letter-spacing: -0.03em; }
+.wm-summary .wm-submitButton { width: 100%; font-size: 16px; }
+.wm-summaryFine { margin-top: 14px; color: rgba(246, 244, 238, 0.82); font-size: 13px; line-height: 1.55; }
+.wm-summaryFine a { color: inherit; text-underline-offset: 3px; }
+.wm-thanks .wm-svcProcess { margin-top: clamp(36px, 4.5vw, 60px); }
+.wm-thanks .wm-svcProcess h2 { margin-top: 6px; font-family: var(--font-body); font-size: 19px; font-weight: 600; letter-spacing: -0.012em; }
+@media (max-width: 900px) {
+  .wm-checkoutGrid { grid-template-columns: minmax(0, 1fr); }
+  .wm-summary { position: static; }
+}
+@media (max-width: 640px) {
+  .wm-pick { padding: 15px 14px; gap: 12px; }
+  .wm-addonBuy { gap: 12px; }
+}
+/* Phones: the cart takes the Work link's place so the menu still fits. */
+@media (max-width: 640px) { .wm-navigation:has(.wm-navCart) a[href="/work/"] { display: none; } }
