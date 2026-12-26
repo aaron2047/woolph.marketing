@@ -9,9 +9,9 @@ While a tier's link is empty, checkout still takes the order, and the customer i
 told that a PayPal invoice for the deposit follows by email.
 """
 PAYPAL_LINKS = {
-    "launch": "",
-    "business": "",
-    "storefront": "",
+    "launch": "https://www.paypal.com/ncp/payment/9EXVM92TPMPP8",
+    "business": "https://www.paypal.com/ncp/payment/SSUFGTT86C2Q4",
+    "storefront": "https://www.paypal.com/ncp/payment/M2AXPYCUFW3NY",
 }
 
 FORM_ENDPOINT = "https://formspree.io/f/mljrzjqk"
